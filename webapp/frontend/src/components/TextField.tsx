@@ -15,6 +15,7 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
   const fileInput = useRef<HTMLInputElement>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
   const length = value.trim().length;
 
   const getCharCountClass = () => {
@@ -61,8 +62,28 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
     if (file) loadFile(file);
   };
 
-  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+  //only a dragged file counts, dragged text keeps the default behaviour of the text area
+  const hasFiles = (event: React.DragEvent<HTMLDivElement>) => {
+    return event.dataTransfer.types.includes('Files');
+  };
+
+  const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return;
+    //without this the browser refuses the drop
     event.preventDefault();
+    setIsDragging(true);
+  };
+
+  const handleDragLeave = (event: React.DragEvent<HTMLDivElement>) => {
+    //moving onto a child of the field fires dragleave too, only leaving the whole field counts
+    if (event.currentTarget.contains(event.relatedTarget as Node | null)) return;
+    setIsDragging(false);
+  };
+
+  const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+    if (!hasFiles(event)) return;
+    event.preventDefault();
+    setIsDragging(false);
     const file = event.dataTransfer.files[0];
     //a drop during loading would add its text to the old value and lose the loading file
     if (file && !isLoading) loadFile(file);
@@ -70,10 +91,18 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
 
   return (
     <div
-      onDragOver={(event) => event.preventDefault()}
+      onDragOver={handleDragOver}
+      onDragLeave={handleDragLeave}
       onDrop={handleDrop}
-      className="portfolio-field seam-cell flex flex-col p-6"
+      //a cancelled drag does not always fire dragleave, the next mouse move clears the indicator
+      onMouseMove={() => setIsDragging(false)}
+      className="portfolio-field seam-cell relative flex flex-col p-6"
     >
+      {isDragging && !isLoading && (
+        <div className="pointer-events-none absolute inset-2 z-10 flex items-center justify-center rounded border-2 border-dashed border-foreground bg-muted opacity-90">
+          <span className="font-nav text-2xl tracking-[0.06em] text-foreground">Drop the file to add its text</span>
+        </div>
+      )}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <label htmlFor={id} className="text-xs font-medium text-foreground">
           {label}
