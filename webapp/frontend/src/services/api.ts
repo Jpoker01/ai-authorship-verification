@@ -6,7 +6,7 @@ export interface PredictionRequest {
 }
 
 export interface PredictionResponse {
-  same_author_probability: number;
+    score: number;
 }
 
 export class ApiError extends Error {
