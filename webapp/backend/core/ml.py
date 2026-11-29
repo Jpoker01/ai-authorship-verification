@@ -16,6 +16,7 @@ from .config import (
     CLASSIFIER_PATH,
     MAX_LESS_THAN_SIGNS,
     MAX_OPENING_BRACKETS,
+    MIN_KNOWN_WORDS,
     MODEL_DIR,
     MODEL_INFO_PATH,
     VECTORIZER_PATH,
@@ -165,6 +166,20 @@ def clean_submitted_text(text: str) -> str:
     return clean_text(text)
 
 
+def _check_known_words(embedding: spmatrix) -> None:
+    """Refuse a text with fewer different vocabulary words than MIN_KNOWN_WORDS.
+
+    Raises:
+        UnsupportedTextError: If the text has too few words known to the model.
+    """
+    # nnz = number of different vocabulary words found in the text
+    known_words = embedding.nnz
+    if known_words < MIN_KNOWN_WORDS:
+        raise UnsupportedTextError(
+            f"The text has {known_words} words known to the model, at least {MIN_KNOWN_WORDS} are needed.",
+        )
+
+
 def _pair_features(models: Models, text1: str, text2: str) -> spmatrix:
     """Clean, vectorize and combine two texts into the classifier input (one row)."""
     text1 = clean_submitted_text(text1)
@@ -172,6 +187,9 @@ def _pair_features(models: Models, text1: str, text2: str) -> spmatrix:
 
     text1_embedding = models.vectorizer.transform([text1])
     text2_embedding = models.vectorizer.transform([text2])
+
+    _check_known_words(text1_embedding)
+    _check_known_words(text2_embedding)
 
     combine = COMBINATIONS[models.combination]
     return combine(text1_embedding, text2_embedding)

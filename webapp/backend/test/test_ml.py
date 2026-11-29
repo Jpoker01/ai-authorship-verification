@@ -1,11 +1,13 @@
 from unittest.mock import patch
 
 import joblib
+import numpy as np
 import pytest
 from core import ml
 from core.config import MAX_LESS_THAN_SIGNS, MAX_OPENING_BRACKETS
 from fastapi.testclient import TestClient
 from main import app
+from schemas.prediction import ModelDescription
 from sklearn.exceptions import InconsistentVersionWarning
 
 OTHER_SKLEARN_VERSION = "0.0.0"
@@ -26,6 +28,18 @@ CLEAN_TEXT_CASES = [
     ("Ab 9,\t'\n  \x1c", "Ab 9,\t'\n  \x1c"),
     ("café", "caf"),
 ]
+
+
+class DisagreeingClassifier:
+    """Classifier whose decision differs from a 0.5 cut of its probability."""
+
+    def predict(self, features) -> np.ndarray:
+        """Decide for the same-author class."""
+        return np.array([1])
+
+    def predict_proba(self, features) -> np.ndarray:
+        """Give the same-author class a probability below 0.5."""
+        return np.array([[0.7, 0.3]])
 
 
 @pytest.fixture
@@ -172,3 +186,29 @@ def test_load_models_refuses_an_unknown_combination(
 
     with pytest.raises(ValueError, match="Unknown combination"):
         ml.load_models()
+
+
+def test_predict_returns_the_decision_score_and_model_description() -> None:
+    """The result holds the decision, the score and every field of the model description."""
+    text1 = "the cat sat on the mat and looked at the dog " * 20
+    text2 = "a bird flew over the house and sang in the morning " * 20
+    models = ml.load_models()
+
+    result = ml.predict(text1, text2)
+
+    assert result["score"] == ml.predict_probability(text1, text2)
+    assert result["model"] == models.description
+    assert set(result["model"]) == set(ModelDescription.model_fields)
+
+
+def test_predict_takes_the_decision_from_the_classifier() -> None:
+    """The decision comes from classifier.predict, not from cutting the score at 0.5."""
+    text = "the cat sat on the mat and looked at the dog " * 20
+    real_models = ml.load_models()
+    disagreeing_models = real_models._replace(classifier=DisagreeingClassifier())
+
+    with patch("core.ml.load_models", return_value=disagreeing_models):
+        result = ml.predict(text, text)
+
+    assert result["same_author"] is True
+    assert result["score"] == 0.3
