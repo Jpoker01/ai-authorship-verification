@@ -25,20 +25,20 @@ export function AppHeader() {
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="portfolio-control portfolio-wipe portfolio-mark inline-flex items-center justify-center"
+            className="portfolio-control portfolio-mark inline-flex items-center justify-center"
           >
-            <span className="portfolio-wipe-label">AV</span>
+            AV
           </button>
           <div className="flex items-center gap-2 md:gap-3">
             <button
               onClick={() => scrollToSection('verification-section')}
-              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center font-nav text-[18px] font-medium uppercase tracking-[0.14em]"
+              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center text-[15px] font-semibold"
             >
               <span className="portfolio-wipe-label">Verify</span>
             </button>
             <button
               onClick={() => scrollToSection('instructions-section')}
-              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center font-nav text-[18px] font-medium uppercase tracking-[0.14em]"
+              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center text-[15px] font-semibold"
             >
               <span className="portfolio-wipe-label">About</span>
             </button>
@@ -46,7 +46,7 @@ export function AppHeader() {
               href="https://github.com/Jpoker01/ai-authorship-verification"
               target="_blank"
               rel="noopener noreferrer"
-              className="portfolio-control portfolio-wipe portfolio-nav-link hidden items-center justify-center gap-1 font-nav text-[18px] font-medium uppercase tracking-[0.14em] sm:inline-flex"
+              className="portfolio-control portfolio-wipe portfolio-nav-link hidden items-center justify-center gap-1 text-[15px] font-semibold sm:inline-flex"
             >
               <span className="portfolio-wipe-label">GitHub</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -60,10 +60,10 @@ export function AppHeader() {
           <p className="animate-fade-up text-xl font-medium text-foreground md:text-2xl">
             Diploma thesis project
           </p>
-          <h1 className="animate-fade-up mt-6 text-5xl/[1.02] font-extrabold tracking-tight text-foreground [animation-delay:100ms] sm:text-7xl/[1.02] lg:text-8xl/[1.02]">
+          <h1 className="animate-fade-up mt-6 font-display text-5xl/[0.98] font-extrabold tracking-[-0.04em] text-foreground [animation-delay:100ms] sm:text-7xl/[0.98] lg:text-[108px]/[0.98]">
             Authorship
             <br />
-            <span className="font-light text-muted-foreground">Verification</span>
+            <span className="font-light">Verification</span>
           </h1>
           <p className="animate-fade-up mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground [animation-delay:200ms]">
             Estimating the likelihood that two texts were written by the same individual, using
@@ -72,7 +72,7 @@ export function AppHeader() {
           <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-8 [animation-delay:300ms]">
             <button
               onClick={() => scrollToSection('verification-section')}
-              className="portfolio-control portfolio-action group inline-flex items-center justify-center gap-2 text-foreground transition-colors hover:text-muted-foreground"
+              className="portfolio-control portfolio-action portfolio-primary group inline-flex items-center justify-center gap-2"
             >
               Try it
               <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />

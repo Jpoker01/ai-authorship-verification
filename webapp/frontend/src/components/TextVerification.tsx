@@ -44,9 +44,9 @@ export function TextVerification({
   return (
     <section id="verification-section" className="scroll-mt-16 pt-[var(--space-section-tight)]">
       <div className="mb-10 border-b border-border pb-5">
-        <h2 className="font-nav text-4xl tracking-[0.06em] text-foreground md:text-5xl">Verify</h2>
+        <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-foreground md:text-[46px]">Verify</h2>
       </div>
-      <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-xl lg:grid-cols-2">
+      <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-[20px] lg:grid-cols-2">
         <TextField
           id="text1"
           label="Text A"
@@ -71,10 +71,10 @@ export function TextVerification({
             onAnalyze();
           }}
           disabled={!canAnalyze}
-          className="portfolio-control portfolio-action inline-flex items-center justify-center gap-3 text-foreground transition-colors hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-30"
+          className="portfolio-control portfolio-action portfolio-primary inline-flex items-center justify-center gap-3 disabled:pointer-events-none disabled:opacity-30"
         >
           {isAnalyzing && (
-            <span className="h-3.5 w-3.5 animate-spin rounded-full border border-foreground border-t-transparent" />
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border border-current border-t-transparent" />
           )}
           {isAnalyzing ? 'Analyzing...' : 'Verify Authorship'}
         </button>

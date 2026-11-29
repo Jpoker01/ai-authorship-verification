@@ -17,13 +17,17 @@ export default {
           DEFAULT: 'var(--destructive)',
           soft: 'var(--destructive-soft)',
         },
+        accent: {
+          DEFAULT: 'var(--accent)',
+          foreground: 'var(--accent-foreground)',
+        },
         success: 'var(--success)',
         warning: 'var(--warning)',
         border: 'var(--border)',
       },
       fontFamily: {
         sans: 'var(--font-sans)',
-        nav: 'var(--font-nav)',
+        display: 'var(--font-display)',
       },
       keyframes: {
         fadeUp: {
