@@ -1,3 +1,4 @@
+from core import config
 from fastapi import status
 from fastapi.testclient import TestClient
 
@@ -34,3 +35,33 @@ def test_health_endpoint_method_not_allowed(client):
     """Test that POST is not allowed on health endpoint."""
     response = client.post("/health")
     assert response.status_code == 405
+
+
+def test_cors_allows_the_frontend_origin(client: TestClient) -> None:
+    """A request from an allowed origin gets the CORS header for that origin."""
+    allowed_origin = config.ALLOWED_ORIGINS[0]
+    headers = {"Origin": allowed_origin}
+
+    response = client.get("/health", headers=headers)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.headers["access-control-allow-origin"] == allowed_origin
+
+
+def test_cors_ignores_another_origin(client: TestClient) -> None:
+    """A request from another origin gets no CORS header, so a browser blocks the response."""
+    headers = {"Origin": "https://example.com"}
+
+    response = client.get("/health", headers=headers)
+
+    assert "access-control-allow-origin" not in response.headers
+
+
+def test_cors_sends_no_credentials_header(client: TestClient) -> None:
+    """A request from an allowed origin gets no header that allows cookies."""
+    allowed_origin = config.ALLOWED_ORIGINS[0]
+    headers = {"Origin": allowed_origin}
+
+    response = client.get("/health", headers=headers)
+
+    assert "access-control-allow-credentials" not in response.headers
