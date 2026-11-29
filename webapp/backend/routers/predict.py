@@ -5,8 +5,9 @@ from schemas.prediction import PredictionRequest, PredictionResponse
 router = APIRouter(prefix="/predict", tags=["prediction"])
 
 UNSUPPORTED_TEXT_DETAIL = (
-    f'Each text can have at most {config.MAX_LESS_THAN_SIGNS} "<" and '
-    f'{config.MAX_OPENING_BRACKETS} "[" characters and no broken HTML markup.'
+    f"Each text needs at least {config.MIN_KNOWN_WORDS} different English words known to the model, "
+    f'at most {config.MAX_LESS_THAN_SIGNS} "<" and {config.MAX_OPENING_BRACKETS} "[" characters '
+    "and no broken HTML markup."
 )
 
 
