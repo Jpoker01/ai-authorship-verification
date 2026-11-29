@@ -9,7 +9,17 @@ import { Footer } from  './components/Footer'
 import { predictAuthorship, ApiError } from './services/api';
 import type { PredictionResponse } from './services/api';
 
-import instructions from './assets/data/instructions.json';
+import { MIN_CHAR_COUNT, MAX_CHAR_COUNT } from './services/config';
+
+import instructionTemplates from './assets/data/instructions.json';
+
+//fill the length limits into the texts, so they always match the enforced limits
+const instructions = instructionTemplates.map(function (instruction) {
+  const content = instruction.content
+    .replace('{min}', MIN_CHAR_COUNT.toLocaleString('en-US'))
+    .replace('{max}', MAX_CHAR_COUNT.toLocaleString('en-US'));
+  return { title: instruction.title, content: content };
+});
 
 function App() {
   const [text1, setText1] = useState('');

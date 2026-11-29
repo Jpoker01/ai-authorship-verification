@@ -1,18 +1,18 @@
 [
   {
     "title": "What is Authorship Verification?",
-    "content": "Authorship verification is the process of determining whether two texts were written by the same author. This tool uses machine learning algorithms to analyze lexical features such as word choice, sentence structure, and writing patterns to assess the likelihood same authorship probability."
+    "content": "Authorship verification is the task of deciding whether two texts were written by the same author. This tool uses a machine learning model that compares which words the two texts use and how often, and returns the probability that they share an author."
   },
   {
     "title": "How to Use This Tool",
-    "content": "1. Enter two text samples in the input fields above. Ensure the limitations listed below are followed \n2. Click the button 'Analyze'\nThe tool will analyze both texts and provide a similarity score indicating the likelihood that they were written by the same author. A higher percentage indicates greater similarity."
+    "content": "1. Paste the two texts into the fields above, or load them from .txt, .docx or .pdf files. Several files loaded into one field are added up.\n2. Click 'Verify Authorship'.\nThe tool shows the decision of the model and its score. The model decides 'same author' when the score is over 50%."
   },
   {
     "title": "Limitations",
-    "content": "• Texts must be in English\n• Minimum length 10,000 characters per text\n• Maximum length 100,000 characters per text\n• Additional details to get the best results possible listed in the 'Best Practices'"
+    "content": "• Texts must be in English\n• Minimum length {min} characters per text\n• Maximum length {max} characters per text\n• A PDF gives only its text layer, so a scanned PDF cannot be read\n• The model was trained on English fan fiction, so texts of other genres can get a high score even when the authors differ\n• Additional details to get the best results possible listed in the 'Best Practices'"
   },
   {
     "title": "Best Practices",
-    "content": "For optimal results:\n• Use texts of similar length (ideally around 20,000 characters each)\n• Avoid comparing texts with drastically different writing styles\n• Compare texts from similar time periods\n• Use complete, coherent passages rather than fragments"
+    "content": "For optimal results:\n• Use texts of similar length\n• Avoid comparing texts with drastically different writing styles\n• Compare texts from similar time periods\n• Use complete, coherent passages rather than fragments"
   }
-  ]
+]
