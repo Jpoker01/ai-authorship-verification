@@ -11,10 +11,16 @@ function toPercentage(value: number, decimals: number) {
   return (value * 100).toFixed(decimals);
 }
 
+//the ring is drawn in a square of 160 units, its line is 18 units wide and stays inside the square
+const RING_SIZE = 160;
+const RING_WIDTH = 18;
+const RING_RADIUS = (RING_SIZE - RING_WIDTH) / 2 - 1;
+
 //show the decision of the model, its score and the test results of the model
 export function Results({ result }: ResultsSectionProperties) {
   const score = result.score * 100;
   const resultText = result.same_author ? 'Same author' : 'Different authors';
+  const ringClass = result.same_author ? 'stroke-success' : 'stroke-destructive';
 
   const [animatedScore, setAnimatedScore] = useState(0);
   useEffect(() => {
@@ -25,41 +31,45 @@ export function Results({ result }: ResultsSectionProperties) {
   }, [score]);
   return (
     <div id="results-section" className="animate-fade-up mt-10 scroll-mt-24 rounded-[20px] border border-border bg-card p-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-9">
+        <div className="relative h-40 w-40 shrink-0">
+          {/*the drawing is turned so that the line starts at the top*/}
+          <svg viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`} fill="none" aria-hidden="true" className="h-full w-full -rotate-90">
+            <circle cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={RING_RADIUS} strokeWidth={RING_WIDTH} className="stroke-muted" />
+            {/*pathLength makes the circle 100 units long, so the length of the line is the score itself*/}
+            <circle
+              cx={RING_SIZE / 2}
+              cy={RING_SIZE / 2}
+              r={RING_RADIUS}
+              strokeWidth={RING_WIDTH}
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray={`${animatedScore} 100`}
+              className={`transition-[stroke-dasharray] duration-1000 ease-out ${ringClass}`}
+            />
+          </svg>
+          <div className="absolute inset-0 flex flex-col items-center justify-center">
+            <p className="font-display text-[34px]/none font-extrabold tracking-[-0.04em] text-foreground">
+              {toPercentage(result.score, 1)}
+              <span className="ml-0.5 text-[21px] font-normal tracking-normal text-muted-foreground">%</span>
+            </p>
+            <p className="mt-1.5 text-xs text-muted-foreground">model score</p>
+          </div>
+        </div>
+
         <div>
           <p className="text-[13px] font-medium text-muted-foreground">Result</p>
           <p className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground">{resultText}</p>
-        </div>
-        <div className="text-right">
-          <p className="text-[13px] font-medium text-muted-foreground">Model score</p>
-          <p className="mt-1 font-display text-7xl font-extrabold tracking-[-0.03em] text-foreground">
-            {toPercentage(result.score, 1)}
-            <span className="font-light text-muted-foreground">%</span>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            The model decides "same author" when its score is over 50%.
+          </p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+            Model: {result.model.name}. On the {result.model.test_pairs.toLocaleString('en-US')} text pairs of the test set
+            it reached an F1 score of {toPercentage(result.model.test_f1, 2)}% and an accuracy
+            of {toPercentage(result.model.test_accuracy, 2)}%, so the decision can be wrong.
           </p>
         </div>
       </div>
-
-      <div className="mt-8 h-2 w-full bg-muted">
-        <div
-          className="h-full bg-accent transition-all duration-1000 ease-out"
-          style={{ width: `${animatedScore}%` }}
-        />
-      </div>
-      {/*50 is the only line the model decides on*/}
-      <div className="relative mt-2 h-4 text-xs tabular-nums text-subtle-foreground">
-        <span className="absolute left-0">0</span>
-        <span className="absolute left-1/2 -translate-x-1/2">50</span>
-        <span className="absolute right-0">100</span>
-      </div>
-
-      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        The model decides "same author" when its score is over 50%.
-      </p>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-        Model: {result.model.name}. On the {result.model.test_pairs.toLocaleString('en-US')} text pairs of the test set
-        it reached an F1 score of {toPercentage(result.model.test_f1, 2)}% and an accuracy
-        of {toPercentage(result.model.test_accuracy, 2)}%, so the decision can be wrong.
-      </p>
     </div>
   );
 }

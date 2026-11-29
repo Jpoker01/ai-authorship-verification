@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 export function AppHeader() {
   const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 30);
@@ -64,30 +64,15 @@ export function AppHeader() {
 
       <header className="px-6 pb-10 pt-32 md:px-10 md:pt-36 lg:px-16">
         <div className="mx-auto w-full max-w-6xl">
-          <h1 className="animate-fade-up font-display text-5xl/[0.98] font-black tracking-[-0.04em] text-foreground sm:text-7xl/[0.98] lg:text-[108px]/[0.98]">
-            Authorship
-            <br />
-            <span className="font-light">Verification</span>
+          {/*the title fits on one line from the sm width, below it breaks after the first word*/}
+          <h1 className="animate-fade-up font-display text-[40px]/[0.98] font-black tracking-[-0.04em] text-foreground sm:text-[44px]/[0.98]">
+            Authorship <br className="sm:hidden" />
+            Verification
           </h1>
-          <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground [animation-delay:100ms]">
+          <p className="animate-fade-up mt-6 max-w-xl text-base leading-relaxed text-muted-foreground [animation-delay:100ms]">
             A diploma thesis project that estimates the likelihood that two texts were written by
             the same individual, using selected artificial intelligence methods.
           </p>
-          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-8 [animation-delay:200ms]">
-            <button
-              onClick={() => scrollToSection('verification-section')}
-              className="portfolio-control portfolio-action portfolio-primary group inline-flex items-center justify-center gap-2"
-            >
-              Try it
-              <ArrowDown className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
-            </button>
-            <button
-              onClick={() => scrollToSection('instructions-section')}
-              className="portfolio-control portfolio-action inline-flex items-center justify-center text-foreground underline-offset-8 transition-colors hover:text-muted-foreground hover:underline"
-            >
-              Learn more
-            </button>
-          </div>
         </div>
       </header>
     </>
