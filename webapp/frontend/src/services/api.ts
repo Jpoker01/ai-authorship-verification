@@ -35,6 +35,17 @@ export class ApiError extends Error {
   }
 }
 
+//the backend sends a text in "detail" for its own errors and a list for request validation errors
+function getErrorMessage(statusCode: number, detail: unknown): string {
+  if (typeof detail === 'string') {
+    return detail;
+  }
+  if (statusCode === 422) {
+    return `The texts were not accepted. Each text has to have ${MIN_CHAR_COUNT.toLocaleString('en-US')} to ${MAX_CHAR_COUNT.toLocaleString('en-US')} characters.`;
+  }
+  return `API request failed with status ${statusCode}`;
+}
+
 export async function predictAuthorship(
   text1: string,
   text2: string
@@ -47,7 +58,7 @@ export async function predictAuthorship(
     const text2_length = trimmedText2.length;
 
     if (text1_length < MIN_CHAR_COUNT ||  text2_length < MIN_CHAR_COUNT) {
-      throw new ApiError(`Text has less then ${MIN_CHAR_COUNT} characters. Please provide longer text.`);
+      throw new ApiError(`Text has less than ${MIN_CHAR_COUNT} characters. Please provide longer text.`);
     } else if (text1_length >  MAX_CHAR_COUNT || text2_length > MAX_CHAR_COUNT) {
       throw new ApiError(`Text has more then ${MAX_CHAR_COUNT} characters. Please provide shorter text.`);
     }
@@ -67,7 +78,7 @@ export async function predictAuthorship(
     if (!response.ok) {
       const errorData = await response.json().catch(() => ({}));
       throw new ApiError(
-        errorData.detail || `API request failed with status ${response.status}`,
+        getErrorMessage(response.status, errorData.detail),
         response.status,
         errorData
       );
