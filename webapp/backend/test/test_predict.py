@@ -17,7 +17,7 @@ MOCKED_PREDICTION = {
 
 def test_predict_success(client: TestClient, mock_predict, sample_texts):
     """Test prediction success with mocked output of the ml.predict function"""
-    mock_predict.return_value = {"same_author_probability": 0.75}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json=sample_texts)
     assert response.status_code == 200
