@@ -27,7 +27,7 @@ export function AppHeader() {
             aria-label="Back to top"
             className="portfolio-control portfolio-mark inline-flex items-center justify-center"
           >
-            AV
+            <img src="/favicon.svg" alt="" className="h-full w-full" />
           </button>
           <div className="flex items-center gap-2 md:gap-3">
             <button
