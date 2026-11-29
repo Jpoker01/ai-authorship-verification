@@ -23,7 +23,7 @@ def test_predict_success(client: TestClient, mock_predict, sample_texts):
     assert response.status_code == 200
 
     data = response.json()
-    assert data["same_author_probability"] == 0.75
+    assert data == MOCKED_PREDICTION
 
     mock_predict.assert_called_once_with(sample_texts["text1"], sample_texts["text2"])
 
@@ -131,7 +131,7 @@ def test_predict_unicode_characters(client, mock_predict):
 
     assert response.status_code == 200
     data = response.json()
-    assert data["same_author_probability"] == 0.65
+    assert data == MOCKED_PREDICTION
 
     mock_predict.assert_called_once_with(text1, text2)
 
@@ -145,7 +145,7 @@ def test_predict_special_characters(client, mock_predict):
 
     assert response.status_code == 200
     data = response.json()
-    assert data["same_author_probability"] == 0.45
+    assert data == MOCKED_PREDICTION
     mock_predict.assert_called_once_with(text, text)
 
 
@@ -159,7 +159,7 @@ def test_predict_newlines_and_tabs(client, mock_predict):
 
     assert response.status_code == 200
     data = response.json()
-    assert data["same_author_probability"] == 0.45
+    assert data == MOCKED_PREDICTION
 
     mock_predict.assert_called_once_with(text, text)
 
@@ -174,7 +174,7 @@ def test_predict_whitespace(client, mock_predict):
 
     assert response.status_code == 200
     data = response.json()
-    assert data["same_author_probability"] == 0.45
+    assert data == MOCKED_PREDICTION
 
     mock_predict.assert_called_once_with(text, text)
 
@@ -189,7 +189,7 @@ def test_predict_numeric_values(client, mock_predict):
 
     assert response.status_code == 200
     data = response.json()
-    assert data["same_author_probability"] == 0.45
+    assert data == MOCKED_PREDICTION
 
     mock_predict.assert_called_once_with(text, text)
 
