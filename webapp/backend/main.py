@@ -1,7 +1,7 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from core import ml
+from core import config, ml
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import predict
@@ -21,14 +21,11 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# CORS set up - only for demo purposes
-# TODO: replace with domain once set to production
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],  # TODO: Replace with specific origins in production
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=config.ALLOWED_ORIGINS,
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
 )
 
 # included routers
