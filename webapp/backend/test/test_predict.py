@@ -3,6 +3,17 @@ from fastapi import status
 from fastapi.testclient import TestClient
 from routers.predict import UNSUPPORTED_TEXT_DETAIL
 
+MOCKED_PREDICTION = {
+    "same_author": True,
+    "score": 0.75,
+    "model": {
+        "name": "test model",
+        "test_f1": 0.9,
+        "test_accuracy": 0.9,
+        "test_pairs": 10,
+    },
+}
+
 
 def test_predict_success(client: TestClient, mock_predict, sample_texts):
     """Test prediction success with mocked output of the ml.predict function"""
@@ -114,7 +125,7 @@ def test_predict_unicode_characters(client, mock_predict):
     text1 = "这是一个测。😂✌️。😂" * 2_500
     text2 = "这是另一🐻💀️。😂️" * 2_500
 
-    mock_predict.return_value = {"same_author_probability": 0.65}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json={"text1": text1, "text2": text2})
 
@@ -128,7 +139,7 @@ def test_predict_unicode_characters(client, mock_predict):
 def test_predict_special_characters(client, mock_predict):
     """Text predicti on with text samples made of special characters only"""
     text = "!@#$%^&*()_+-={}[]|\\:;\"'<>,.?" * 1000
-    mock_predict.return_value = {"same_author_probability": 0.45}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json={"text1": text, "text2": text})
 
@@ -142,7 +153,7 @@ def test_predict_newlines_and_tabs(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
     text = "\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t" * 1000
 
-    mock_predict.return_value = {"same_author_probability": 0.45}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json={"text1": text, "text2": text})
 
@@ -157,7 +168,7 @@ def test_predict_whitespace(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
     text = "            " * 1000
 
-    mock_predict.return_value = {"same_author_probability": 0.45}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json={"text1": text, "text2": text})
 
@@ -172,7 +183,7 @@ def test_predict_numeric_values(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
     text = "1234567890" * 1000
 
-    mock_predict.return_value = {"same_author_probability": 0.45}
+    mock_predict.return_value = MOCKED_PREDICTION
 
     response = client.post("/predict/", json={"text1": text, "text2": text})
 
