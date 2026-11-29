@@ -29,7 +29,10 @@ export function TextVerification({
 
   //a file dropped next to a text field would otherwise be opened by the browser instead of the page
   useEffect(() => {
-    const preventDefault = (event: DragEvent) => event.preventDefault();
+    const preventDefault = (event: DragEvent) => {
+      //dragged text keeps the default behaviour, so it can still be dropped into a text area
+      if (event.dataTransfer?.types.includes('Files')) event.preventDefault();
+    };
     window.addEventListener('dragover', preventDefault);
     window.addEventListener('drop', preventDefault);
     return () => {
