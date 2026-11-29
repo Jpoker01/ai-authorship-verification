@@ -1,6 +1,8 @@
 from core import ml
+from core.config import MIN_TEXT_LENGTH
 from fastapi import status
 from fastapi.testclient import TestClient
+from main import app
 from routers.predict import UNSUPPORTED_TEXT_DETAIL
 
 MOCKED_PREDICTION = {
@@ -222,3 +224,15 @@ def test_predict_unsupported_text_returns_422(client, mock_predict, sample_texts
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     assert response.json() == {"detail": UNSUPPORTED_TEXT_DETAIL}
+
+
+def test_predict_unexpected_error_returns_a_fixed_message(mock_predict):
+    """An unexpected error returns 500 with a fixed body that holds no exception text."""
+    mock_predict.side_effect = RuntimeError("secret internal detail")
+    client = TestClient(app, raise_server_exceptions=False)
+    texts = {"text1": "a" * MIN_TEXT_LENGTH, "text2": "a" * MIN_TEXT_LENGTH}
+
+    response = client.post("/predict/", json=texts)
+
+    assert response.status_code == status.HTTP_500_INTERNAL_SERVER_ERROR
+    assert response.text == "Internal Server Error"
