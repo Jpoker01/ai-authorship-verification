@@ -1,3 +1,190 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Light, monochrome "paper" palette. */
+:root {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.16 0 0);
+  --card: oklch(1 0 0);
+  --secondary: oklch(0.955 0 0);
+  --muted: oklch(0.955 0 0);
+  --muted-foreground: oklch(0.48 0 0);
+  --subtle-foreground: oklch(0.64 0 0);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-soft: oklch(0.97 0.02 27);
+  --success: oklch(0.55 0.13 155);
+  --warning: oklch(0.68 0.14 70);
+  --border: oklch(0.9 0 0);
+  --ring: oklch(0.45 0 0);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-nav: "Bebas Neue", "Inter", system-ui, sans-serif;
+  --font-display: "DM Sans", "Inter", system-ui, sans-serif;
+
+  --radius: 2px;
+  --radius-control: 4px;
+  --space-section: clamp(72px, 10vw, 120px);
+  --space-section-tight: clamp(32px, 4vw, 56px);
+  --motion-interaction: 300ms;
+  --ease-interaction: cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-mark: 0 12px 30px -12px color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection { background: var(--foreground); color: var(--background); }
+}
+
+/* Ambient fog: faint grey haze + grain behind the whole page. */
+.fog-layer { position: fixed; inset: -25%; z-index: -1; pointer-events: none; overflow: hidden; }
+.fog-haze { position: absolute; inset: 0; background-repeat: no-repeat; }
+.fog-haze-a {
+  background-image:
+    radial-gradient(58% 38% at 18% 24%, color-mix(in oklab, var(--foreground) 5%, transparent), transparent 66%),
+    radial-gradient(72% 34% at 52% 94%, color-mix(in oklab, var(--foreground) 4%, transparent), transparent 70%);
+  animation: haze 80s ease-in-out infinite alternate;
+}
+.fog-grain {
+  position: absolute; inset: 0; opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+@keyframes haze {
+  from { transform: translate3d(-3%, -2%, 0) scale(1.05); }
+  to { transform: translate3d(4%, 3%, 0) scale(1.18); }
+}
+
+/* Navigation bar once the page is scrolled. */
+.nav-scrolled {
+  border-bottom: 1px solid var(--border);
+  background: color-mix(in oklab, var(--background) 80%, transparent);
+  backdrop-filter: blur(24px);
+}
+
+/* Two text fields separated by a 1px seam instead of a gap. */
+.seam-grid { gap: 1px; background: var(--border); border: 1px solid var(--border); }
+.seam-cell { background: var(--card); }
+
+.portfolio-control {
+  min-height: 44px;
+  box-shadow: none;
+  transition-duration: var(--motion-interaction);
+  transition-timing-function: var(--ease-interaction);
+}
+.portfolio-action {
+  border-radius: var(--radius-control);
+  padding: 8px 16px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+/* Inverted highlight: a solid wipe that travels left to right, inverting the label. */
+.portfolio-wipe {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.portfolio-wipe::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--motion-interaction) var(--ease-interaction);
+}
+.portfolio-wipe:hover::before,
+.portfolio-wipe:focus-visible::before {
+  transform: scaleX(1);
+}
+.portfolio-wipe-label {
+  position: relative;
+  z-index: 1;
+  color: transparent;
+  background-image:
+    linear-gradient(var(--background), var(--background)),
+    linear-gradient(var(--foreground), var(--foreground));
+  background-repeat: no-repeat;
+  background-position: left center, left center;
+  background-size: 0% 100%, 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-size var(--motion-interaction) var(--ease-interaction);
+}
+.portfolio-wipe:hover .portfolio-wipe-label,
+.portfolio-wipe:focus-visible .portfolio-wipe-label {
+  background-size: 100% 100%, 100% 100%;
+}
+.portfolio-wipe svg {
+  position: relative;
+  z-index: 1;
+  color: var(--foreground);
+  transition: color 120ms var(--ease-interaction);
+}
+.portfolio-wipe:hover svg,
+.portfolio-wipe:focus-visible svg {
+  color: var(--background);
+  transition-delay: 180ms;
+}
+@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+  .portfolio-wipe-label { background: none; color: var(--foreground); }
+  .portfolio-wipe:hover .portfolio-wipe-label { color: var(--background); }
+}
+
+.portfolio-nav-link {
+  padding-inline: 14px;
+  border-radius: var(--radius-control);
+}
+
+/* Monogram: an open ring that closes into a solid disc on hover. */
+.portfolio-mark {
+  height: 44px;
+  width: 44px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--foreground);
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding-left: 0.06em;
+  box-shadow: var(--shadow-mark);
+  transition-property: transform, border-color;
+  transition-duration: var(--motion-interaction);
+  transition-timing-function: var(--ease-interaction);
+}
+.portfolio-mark:hover {
+  transform: scale(1.06);
+}
+.portfolio-mark:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 4px;
+  box-shadow: var(--shadow-mark);
+}
+.portfolio-field {
+  transition: background-color var(--motion-interaction) var(--ease-interaction);
+}
+.portfolio-field:focus-within { background: var(--secondary); }
+
+a:focus-visible, button:focus-visible, textarea:focus-visible {
+  outline: 1px solid var(--ring); outline-offset: 4px;
+  border-radius: var(--radius);
+}
+.portfolio-control:focus-visible {
+  outline: 1px solid var(--ring);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fog-haze-a, .animate-fade-up { animation: none; }
+  *, *::before, *::after { transition-duration: 0s !important; }
+}

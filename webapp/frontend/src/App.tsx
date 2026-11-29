@@ -69,28 +69,34 @@ function App() {
   };
 
   return (
-      //Fill screen horizontally, set the background color and gradients
-    <div className="min-h-screen bg-gradient-to-br  from-slate-50 via-slate-50 to-slate-200">
-      {/*set the max width to 1280px, center horizontally, set horizontal and vertical padding*/}
-      <div className="max-w-7xl mx-auto px-4 py-12 sm:px-6 lg:px-8">
-        <AppHeader />
-        <TextVerification
-          text1={text1}
-          text2={text2}
-          onText1Change={setText1}
-          onText2Change={setText2}
-          isAnalyzing={isAnalyzing}
-          onAnalyze={handleAnalyze}
-        />
+    <div className="relative min-h-screen">
+      {/*ambient background, fixed behind the whole page*/}
+      <div className="fog-layer" aria-hidden="true">
+        <div className="fog-haze fog-haze-a" />
+        <div className="fog-grain" />
+      </div>
+      <AppHeader />
+      {/*same side padding as the header, content centered and capped at 1152px*/}
+      <main className="px-6 md:px-10 lg:px-16">
+        <div className="mx-auto max-w-6xl">
+          <TextVerification
+            text1={text1}
+            text2={text2}
+            onText1Change={setText1}
+            onText2Change={setText2}
+            isAnalyzing={isAnalyzing}
+            onAnalyze={handleAnalyze}
+          />
           {error != null && <Error error={error} />}
           {result !== null && <Results result={result} />}
-        <Instructions
-          instructions={instructions}
-          expandedInstructions={expandedInstructions}
-          onToggle={toggleInstruction}
-        />
-        <Footer />
-      </div>
+          <Instructions
+            instructions={instructions}
+            expandedInstructions={expandedInstructions}
+            onToggle={toggleInstruction}
+          />
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }

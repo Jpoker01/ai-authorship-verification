@@ -5,12 +5,12 @@ interface ResultsSectionProperties {
 }
 
 
-//set the result color, text and border color based on the probability score
+//set the bar color and the result text based on the probability score
 export function Results({ result }: ResultsSectionProperties) {
   const getResultColor = (score: number) => {
-    if (score >= 70) return 'from-emerald-500 to-teal-500';
-    if (score >= 50) return 'from-amber-500 to-orange-500';
-    return 'from-rose-500 to-red-500';
+    if (score >= 70) return 'bg-success';
+    if (score >= 50) return 'bg-warning';
+    return 'bg-destructive';
   };
 
   const getResultText = (score: number) => {
@@ -19,11 +19,6 @@ export function Results({ result }: ResultsSectionProperties) {
     return 'Low Probability - Likely Different Author';
   };
 
-  const getBorderColor = (score: number) => {
-    if (score >= 70) return '#10b981';
-    if (score >= 50) return '#f3a728';
-    return '#ef4444';
-  };
   const [animatedResult, setAnimatedResult] = useState(0);
   useEffect(() => {
     // start animation after mount
@@ -32,36 +27,35 @@ export function Results({ result }: ResultsSectionProperties) {
     });
   }, [result]);
   return (
-    <div id="results-section" className="bg-white rounded-2xl mb-8 shadow-lg p-8 animate-fadeIn">
-      <h2 className="text-2xl font-semibold text-slate-700 mb-6">Results</h2>
-
-      <div className="mb-6">
-        <div className="flex justify-between items-center mb-3">
-          <span className="text-lg font-medium text-slate-700">Probability Score</span>
-          <span className="text-3xl font-bold text-slate-900">{result}%</span>
+    <div id="results-section" className="animate-fade-up mt-10 scroll-mt-24 rounded border border-border bg-card p-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="text-[11px] font-medium text-muted-foreground">Result</p>
+          <p className="mt-3 text-xl font-semibold text-foreground">{getResultText(result)}</p>
         </div>
-
-        <div className="relative w-full h-8 bg-slate-200 rounded-full overflow-hidden">
-          <div
-            className={`absolute top-0 left-0 h-full bg-gradient-to-r ${getResultColor(result)} transition-all duration-1000 ease-out`}
-            style={{ width: `${animatedResult}%` }}
-          >
-            <div className="absolute inset-0 bg-white opacity-20 animate-pulse"></div>
-          </div>
-        </div>
-      </div>
-
-      <div
-        className={`p-6 rounded-lg bg-gradient-to-r ${getResultColor(result)} bg-opacity-10 border-l-4`}
-        style={{ borderLeftColor: getBorderColor(result) }}
-      >
-        <p className="text-lg font-bold text-slate-800">
-          {getResultText(result)}
-        </p>
-        <p className="text-sm text-slate-800 mt-2">
-          Based on stylometric analysis of the provided texts, this score indicates the probability of both texts being authored by the same individual.
+        <p className="text-6xl font-extrabold tracking-tight text-foreground">
+          {result}
+          <span className="font-light text-muted-foreground">%</span>
         </p>
       </div>
+
+      <div className="mt-8 h-1.5 w-full bg-muted">
+        <div
+          className={`h-full ${getResultColor(result)} transition-all duration-1000 ease-out`}
+          style={{ width: `${animatedResult}%` }}
+        />
+      </div>
+      {/*each label sits at its real position on the bar*/}
+      <div className="relative mt-2 h-4 text-[11px] tabular-nums text-subtle-foreground">
+        <span className="absolute left-0">0</span>
+        <span className="absolute left-1/2 -translate-x-1/2">50</span>
+        <span className="absolute left-[70%] -translate-x-1/2">70</span>
+        <span className="absolute right-0">100</span>
+      </div>
+
+      <p className="mt-6 max-w-2xl text-sm leading-relaxed text-muted-foreground">
+        Based on stylometric analysis of the provided texts, this score indicates the probability of both texts being authored by the same individual.
+      </p>
     </div>
   );
 }

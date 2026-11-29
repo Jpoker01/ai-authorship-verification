@@ -1,4 +1,4 @@
-import {LucideChevronDown, LucideChevronUp } from 'lucide-react';
+import { Minus, Plus } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface Instruction {
@@ -19,26 +19,25 @@ export function Instructions({
   onToggle
 }: InstructionsProperties) {
   return (
-    <div id="instructions-section" className="bg-white rounded-2xl shadow-xl p-8 mb-8">
-      <h2 className="text-2xl font-semibold text-slate-700 mb-6">Instructions</h2>
-        {/*tailwind helper for vertical spacing between elements*/}
-        <div className="space-y-3">
+    <section id="instructions-section" className="mt-[var(--space-section-tight)] scroll-mt-16 py-[var(--space-section)]">
+      <div className="mb-10 border-b border-border pb-5">
+        <h2 className="font-nav text-4xl tracking-[0.06em] text-foreground md:text-5xl">About</h2>
+      </div>
+      <div className="border-t border-border">
         {instructions.map((instruction, index) => (
-          <div
-            key={index}
-            className="border border-slate-300 rounded-lg overflow-hidden transition-all  hover:border-blue-400"
-          >
+          <div key={index} className="border-b border-border">
             <button
               onClick={() => onToggle(index)}
-              className="w-full px-6 py-4 flex items-center justify-between text-left bg-slate-50 hover:bg-slate-100 transition-colors"
+              aria-expanded={expandedInstructions.includes(index)}
+              className="portfolio-control group inline-flex w-full items-center justify-start gap-6 py-6 text-left"
             >
-              <span className="font-medium text-slate-800">
+              <span className="flex-1 text-lg font-medium text-foreground transition-transform duration-300 group-hover:translate-x-1 md:text-xl">
                 {instruction.title}
               </span>
               {expandedInstructions.includes(index) ? (
-                <LucideChevronUp className="w-5 h-5 text-slate-600" />
+                <Minus className="h-4 w-4 shrink-0 text-muted-foreground" />
               ) : (
-                <LucideChevronDown className="w-5 h-5 text-slate-600" />
+                <Plus className="h-4 w-4 shrink-0 text-muted-foreground" />
               )}
             </button>
             <AnimatePresence>
@@ -47,21 +46,18 @@ export function Instructions({
                   initial={{ height: 0, opacity: 0 }}
                   animate={{ height: 'auto', opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
-                  transition={{ type: 'spring', stiffness: 220, damping: 28}}
-                  className="overflow-hidden bg-white"
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className="overflow-hidden"
                 >
-                  <div className="px-6 py-5">
-                    <p className="text-slate-800 leading-relaxed whitespace-pre-wrap">
-                      {instruction.content}
-                    </p>
-                  </div>
+                  <p className="max-w-3xl whitespace-pre-wrap pb-8 leading-relaxed text-muted-foreground">
+                    {instruction.content}
+                  </p>
                 </motion.div>
               )}
             </AnimatePresence>
-
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
