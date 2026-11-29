@@ -1,3 +1,4 @@
+import pytest
 from core import ml
 from core.config import MIN_TEXT_LENGTH
 from fastapi import status
@@ -236,3 +237,31 @@ def test_predict_unexpected_error_returns_a_fixed_message(mock_predict):
 
     assert response.status_code == status.HTTP_500_INTERNAL_SERVER_ERROR
     assert response.text == "Internal Server Error"
+
+
+@pytest.mark.parametrize("length", [20_000, 100_000])
+def test_predict_accepts_texts_at_the_length_limits(client, mock_predict, length):
+    """Texts of exactly 20 000 or 100 000 characters reach the model."""
+    mock_predict.return_value = MOCKED_PREDICTION
+    text = "a" * length
+
+    response = client.post("/predict/", json={"text1": text, "text2": text})
+
+    assert response.status_code == status.HTTP_200_OK
+    mock_predict.assert_called_once_with(text, text)
+
+
+@pytest.mark.parametrize("length", [19_999, 100_001])
+def test_predict_rejects_texts_just_outside_the_length_limits(
+    client,
+    mock_predict,
+    length,
+):
+    """A text one character shorter than 20 000 or longer than 100 000 is refused."""
+    text = "a" * length
+    valid_text = "a" * 20_000
+
+    response = client.post("/predict/", json={"text1": text, "text2": valid_text})
+
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    mock_predict.assert_not_called()
