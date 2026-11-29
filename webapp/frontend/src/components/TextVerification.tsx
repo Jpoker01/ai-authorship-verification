@@ -26,77 +26,84 @@ export function TextVerification({
   const canAnalyze = isText1Valid && isText2Valid && !isAnalyzing;
 
   const getCharCountClass = (length: number) => {
-    if (length === 0) return 'text-slate-700';
-    if (length < MIN_CHAR_COUNT || length > MAX_CHAR_COUNT) return 'text-red-600';
-    return 'text-green-600';
+    if (length === 0) return 'text-muted-foreground';
+    if (length < MIN_CHAR_COUNT || length > MAX_CHAR_COUNT) return 'text-destructive';
+    return 'text-success';
   };
 
   const getCharCountMessage = (length: number) => {
+    if (length === 0) {
+      return `min ${MIN_CHAR_COUNT.toLocaleString()} · max ${MAX_CHAR_COUNT.toLocaleString()}`;
+    }
     if (length < MIN_CHAR_COUNT) {
-      return `${length.toLocaleString()} / ${MIN_CHAR_COUNT.toLocaleString()} characters`;
+      return `${length.toLocaleString()} / ${MIN_CHAR_COUNT.toLocaleString()}`;
     }
     if (length > MAX_CHAR_COUNT) {
-      return `${length.toLocaleString()} / ${MAX_CHAR_COUNT.toLocaleString()} characters`;
+      return `${length.toLocaleString()} / ${MAX_CHAR_COUNT.toLocaleString()}`;
     }
-    return `${length.toLocaleString()} characters ✓`;
+    return `${length.toLocaleString()} ✓`;
   };
 
   return (
-    <div className="bg-white rounded-2xl shadow-lg p-8 mb-10">
-      <h2 className="text-2xl font-semibold text-slate-700 mb-6">Text Input</h2>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <div>
-          <label className="block text-md font-medium text-slate-700 mb-3">
-            Text 1
-          </label>
+    <section id="verification-section" className="scroll-mt-16 pt-[var(--space-section-tight)]">
+      <div className="mb-10 border-b border-border pb-5">
+        <h2 className="font-nav text-4xl tracking-[0.06em] text-foreground md:text-5xl">Verify</h2>
+      </div>
+      <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-xl lg:grid-cols-2">
+        <div className="portfolio-field seam-cell flex flex-col p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor="text1" className="text-xs font-medium text-foreground">
+              Text A
+            </label>
+            <span className={`text-xs tabular-nums ${getCharCountClass(text1Length)}`}>
+              {getCharCountMessage(text1Length)}
+            </span>
+          </div>
           <textarea
+            id="text1"
             value={text1}
             onChange={(e) => onText1Change(e.target.value)}
             placeholder="Paste the first text here..."
-            className={"w-full h-80 px-4 py-4 border rounded-lg hover:border-blue-400 focus:ring-inset focus:ring-2 focus:ring-blue-400 resize-none transition-shadow"}
+            className="h-80 w-full resize-none bg-transparent text-[15px] leading-relaxed text-foreground placeholder:text-subtle-foreground"
           />
-          <div className={`mt-2 text-md font-semibold ${getCharCountClass(text1Length)}`}>
-            {getCharCountMessage(text1Length)}
-          </div>
         </div>
 
-        <div>
-          <label className="block text-md font-medium text-slate-700 mb-3">
-            Text 2
-          </label>
+        <div className="portfolio-field seam-cell flex flex-col p-6">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <label htmlFor="text2" className="text-xs font-medium text-foreground">
+              Text B
+            </label>
+            <span className={`text-xs tabular-nums ${getCharCountClass(text2Length)}`}>
+              {getCharCountMessage(text2Length)}
+            </span>
+          </div>
           <textarea
+            id="text2"
             value={text2}
             onChange={(e) => onText2Change(e.target.value)}
             placeholder="Paste the second text here..."
-            className={"w-full h-80 px-4 py-3 border rounded-lg hover:border-blue-400 focus:ring-inset focus:ring-2 focus:ring-blue-400 resize-none transition-shadow"}
+            className="h-80 w-full resize-none bg-transparent text-[15px] leading-relaxed text-foreground placeholder:text-subtle-foreground"
           />
-          <div className={`mt-2 text-md font-semibold ${getCharCountClass(text2Length)}`}>
-            {getCharCountMessage(text2Length)}
-          </div>
         </div>
       </div>
 
-      <div className="flex flex-col items-center gap-2">
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+        <p className="text-xs text-muted-foreground">
+          English only · {MIN_CHAR_COUNT.toLocaleString()} - {MAX_CHAR_COUNT.toLocaleString()} characters each
+        </p>
         <button
           onClick={() => {
             onAnalyze();
           }}
           disabled={!canAnalyze}
-          className="px-8 py-4 bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-semibold rounded-lg shadow-xl hover:from-blue-700 hover:to-cyan-600 disabled:from-slate-400 disabled:to-slate-400 disabled:cursor-not-allowed transition-all"
+          className="portfolio-control portfolio-action inline-flex items-center justify-center gap-3 text-foreground transition-colors hover:text-muted-foreground disabled:pointer-events-none disabled:opacity-30"
         >
-          {isAnalyzing ? (
-            <span className="flex items-center">
-              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Analyzing...
-            </span>
-          ) : (
-            'Verify Authorship'
+          {isAnalyzing && (
+            <span className="h-3.5 w-3.5 animate-spin rounded-full border border-foreground border-t-transparent" />
           )}
+          {isAnalyzing ? 'Analyzing...' : 'Verify Authorship'}
         </button>
       </div>
-    </div>
+    </section>
   );
 }

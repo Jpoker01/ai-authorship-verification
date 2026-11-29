@@ -2,7 +2,39 @@
 export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
-    extend: {},
+    extend: {
+      // the values live in src/index.css as CSS variables
+      colors: {
+        background: 'var(--background)',
+        foreground: 'var(--foreground)',
+        card: 'var(--card)',
+        muted: {
+          DEFAULT: 'var(--muted)',
+          foreground: 'var(--muted-foreground)',
+        },
+        'subtle-foreground': 'var(--subtle-foreground)',
+        destructive: {
+          DEFAULT: 'var(--destructive)',
+          soft: 'var(--destructive-soft)',
+        },
+        success: 'var(--success)',
+        warning: 'var(--warning)',
+        border: 'var(--border)',
+      },
+      fontFamily: {
+        sans: 'var(--font-sans)',
+        nav: 'var(--font-nav)',
+      },
+      keyframes: {
+        fadeUp: {
+          '0%': { opacity: '0', transform: 'translateY(32px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+      },
+      animation: {
+        'fade-up': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both',
+      },
+    },
   },
   plugins: [],
 };
