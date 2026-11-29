@@ -7,6 +7,7 @@ import { Error } from './components/Error';
 import { Footer } from  './components/Footer'
 
 import { predictAuthorship, ApiError } from './services/api';
+import type { PredictionResponse } from './services/api';
 
 import instructions from './assets/data/instructions.json';
 
@@ -14,7 +15,7 @@ function App() {
   const [text1, setText1] = useState('');
   const [text2, setText2] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
-  const [result, setResult] = useState<number | null>(null);
+    const [result, setResult] = useState<PredictionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   //returns an empty field expandedInstructions, and function setExpandedInstructions to replace expandedInstructions
   const [expandedInstructions, setExpandedInstructions] = useState<number[]>([]);
@@ -54,8 +55,7 @@ function App() {
     setError(null);
     try {
       const response = await predictAuthorship(text1, text2);
-      const percentage = Math.round(response.score * 100);
-      setResult(percentage);
+      setResult(response);
     } catch (err) {
       if (err instanceof ApiError) {
         setError(err.message);
