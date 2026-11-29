@@ -23,7 +23,7 @@ async def predict_authorship(request: PredictionRequest):
         PredictionResponse with probabilities and prediction
 
     Raises:
-        HTTPException: If prediction fails
+        HTTPException: If a text cannot be cleaned safely or has too few known words
     """
     try:
         result = ml.predict(request.text1, request.text2)
@@ -33,5 +33,3 @@ async def predict_authorship(request: PredictionRequest):
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=UNSUPPORTED_TEXT_DETAIL,
         ) from error
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=f"Prediction failed: {e!s}")

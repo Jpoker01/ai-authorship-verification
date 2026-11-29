@@ -203,7 +203,7 @@ def test_empty_json_body(client, mock_predict):
 
 def test_invalid_json_body(client, mock_predict):
     """Test prediction with invalid json body."""
-    response = client.post("/predict/", data="This is not JSON")
+    response = client.post("/predict/", content="This is not JSON")
     assert response.status_code == 422
     mock_predict.assert_not_called()
 
