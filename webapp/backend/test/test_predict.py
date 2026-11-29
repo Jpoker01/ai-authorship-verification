@@ -137,7 +137,7 @@ def test_predict_unicode_characters(client, mock_predict):
 
 
 def test_predict_special_characters(client, mock_predict):
-    """Text predicti on with text samples made of special characters only"""
+    """Text predict on with text samples made of special characters only"""
     text = "!@#$%^&*()_+-={}[]|\\:;\"'<>,.?" * 1000
     mock_predict.return_value = MOCKED_PREDICTION
 
@@ -151,7 +151,7 @@ def test_predict_special_characters(client, mock_predict):
 
 def test_predict_newlines_and_tabs(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
-    text = "\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t" * 1000
+    text = "\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t\n\t" * 2000
 
     mock_predict.return_value = MOCKED_PREDICTION
 
@@ -166,7 +166,7 @@ def test_predict_newlines_and_tabs(client, mock_predict):
 
 def test_predict_whitespace(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
-    text = "            " * 1000
+    text = "            " * 2000
 
     mock_predict.return_value = MOCKED_PREDICTION
 
@@ -181,7 +181,7 @@ def test_predict_whitespace(client, mock_predict):
 
 def test_predict_numeric_values(client, mock_predict):
     """Test prediction with texts containing newlines and tabs."""
-    text = "1234567890" * 1000
+    text = "1234567890" * 2000
 
     mock_predict.return_value = MOCKED_PREDICTION
 
