@@ -219,3 +219,21 @@ def test_predict_takes_the_decision_from_the_classifier() -> None:
 
     assert result["same_author"] is True
     assert result["score"] == 0.3
+
+
+def test_predict_probability_accepts_texts_with_the_minimum_known_words() -> None:
+    """Texts with exactly MIN_KNOWN_WORDS different vocabulary words are scored."""
+    text1 = make_text(0, MIN_KNOWN_WORDS)
+    text2 = make_text(MIN_KNOWN_WORDS, MIN_KNOWN_WORDS)
+    score = ml.predict_probability(text1, text2)
+    assert 0.0 <= score <= 1.0
+
+
+def test_predict_probability_rejects_too_few_known_words_in_either_text() -> None:
+    """A text with one known word fewer than MIN_KNOWN_WORDS is refused, in both positions."""
+    text = make_text(0, MIN_KNOWN_WORDS)
+    short_text = make_text(MIN_KNOWN_WORDS, MIN_KNOWN_WORDS - 1)
+    with pytest.raises(ml.UnsupportedTextError):
+        ml.predict_probability(short_text, text)
+    with pytest.raises(ml.UnsupportedTextError):
+        ml.predict_probability(text, short_text)
