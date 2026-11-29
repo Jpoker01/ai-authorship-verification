@@ -139,11 +139,15 @@
   outline-offset: 4px;
 }
 .portfolio-field {
-  transition: background-color var(--motion-interaction) var(--ease-interaction);
+  transition: box-shadow var(--motion-interaction) var(--ease-interaction);
 }
-.portfolio-field:focus-within { background: var(--secondary); }
+/* the field with the cursor lifts off the page, over the edge of its neighbour */
+.portfolio-field:focus-within {
+  z-index: 1;
+  box-shadow: 0 14px 34px rgb(0 0 0 / 0.12);
+}
 
-a:focus-visible, button:focus-visible, textarea:focus-visible {
+a:focus-visible, button:focus-visible {
   outline: 1px solid var(--ring); outline-offset: 4px;
   border-radius: var(--radius);
 }

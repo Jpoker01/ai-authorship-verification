@@ -27,25 +27,6 @@ function App() {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [result, setResult] = useState<PredictionResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
-  //returns an empty field expandedInstructions, and function setExpandedInstructions to replace expandedInstructions
-  const [expandedInstructions, setExpandedInstructions] = useState<number[]>([]);
-
-  //function to open or close instruction based on its current state
-  function toggleInstruction(index: number) {
-      setExpandedInstructions(function (prev) {
-
-      if (prev.includes(index)) {
-        //returns a new list without the item
-        return prev.filter(function (item) {
-          return item !== index;
-        });
-      }
-      //if instruction not in instructions, add it
-      const copy = prev.slice();
-      copy.push(index);
-      return copy;
-    });
-  }
 
     useEffect(() => {
       if (result !== null) {
@@ -99,11 +80,7 @@ function App() {
           />
           {error != null && <Error error={error} />}
           {result !== null && <Results result={result} />}
-          <Instructions
-            instructions={instructions}
-            expandedInstructions={expandedInstructions}
-            onToggle={toggleInstruction}
-          />
+          <Instructions instructions={instructions} />
         </div>
       </main>
       <Footer />

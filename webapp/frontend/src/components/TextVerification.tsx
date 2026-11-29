@@ -2,6 +2,16 @@ import { useEffect } from 'react';
 import { MIN_CHAR_COUNT, MAX_CHAR_COUNT } from '../services/config';
 import { TextField } from './TextField';
 
+//what a pair of texts has to meet, shown beside the heading on wide screens
+const REQUIREMENTS = [
+  { label: 'Language', value: 'English' },
+  {
+    label: 'Length',
+    value: `${MIN_CHAR_COUNT.toLocaleString('en-US')} - ${MAX_CHAR_COUNT.toLocaleString('en-US')}`,
+  },
+  { label: 'Files', value: '.txt, .docx or .pdf' },
+];
+
 interface TextVerificationProperties{
   text1: string;
   text2: string;
@@ -43,13 +53,25 @@ export function TextVerification({
 
   return (
     <section id="verification-section" className="scroll-mt-16 pt-[var(--space-section-tight)]">
-      <div className="mb-10 border-b border-border pb-5">
-        <h2 className="font-display text-4xl font-black tracking-[-0.03em] text-foreground md:text-[46px]">Verify</h2>
+      <div className="mb-10 flex items-baseline justify-between gap-10 border-b border-border pb-5">
+        <h2 className="font-display text-3xl font-black tracking-[-0.03em] text-foreground">Compare texts</h2>
+        <dl className="hidden items-baseline gap-9 lg:flex">
+          {REQUIREMENTS.map((requirement) => (
+            <div key={requirement.label} className="flex items-baseline gap-2.5">
+              <dt className="text-[13px] text-muted-foreground">{requirement.label}</dt>
+              <dd className="font-display text-[19px] font-extrabold tracking-[-0.03em] text-foreground">
+                {requirement.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
-      <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-[20px] lg:grid-cols-2">
+      {/*on wide screens the items fill two rows column by column: the label rows on top, the fields under them*/}
+      <div className="grid grid-cols-1 gap-y-3 lg:grid-flow-col lg:grid-cols-2 lg:grid-rows-[auto_auto]">
         <TextField
           id="text1"
           label="Text A"
+          side="left"
           placeholder="Paste the first text here or drop a file..."
           value={text1}
           onChange={onText1Change}
@@ -57,15 +79,13 @@ export function TextVerification({
         <TextField
           id="text2"
           label="Text B"
+          side="right"
           placeholder="Paste the second text here or drop a file..."
           value={text2}
           onChange={onText2Change}
         />
       </div>
-      <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
-        <p className="text-xs text-muted-foreground">
-          English only · {MIN_CHAR_COUNT.toLocaleString()} - {MAX_CHAR_COUNT.toLocaleString()} characters each · .txt, .docx or .pdf (text layer only)
-        </p>
+      <div className="mt-8 flex justify-center">
         <button
           onClick={() => {
             onAnalyze();

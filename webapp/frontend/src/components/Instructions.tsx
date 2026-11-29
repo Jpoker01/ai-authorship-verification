@@ -1,5 +1,4 @@
-import { Minus, Plus } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 
 interface Instruction {
   title: string;
@@ -8,54 +7,52 @@ interface Instruction {
 
 interface InstructionsProperties {
   instructions: Instruction[];
-  expandedInstructions: number[];
-  onToggle: (index: number) => void;
 }
 
-export function Instructions({
-    //receive an object of type InstructionProperties and pull the three fields out of it
-  instructions,
-  expandedInstructions,
-  onToggle
-}: InstructionsProperties) {
+export function Instructions({ instructions }: InstructionsProperties) {
+  //one text is shown at a time, the first one from the start
+  const [activeIndex, setActiveIndex] = useState(0);
+
   return (
     <section id="instructions-section" className="mt-[var(--space-section-tight)] scroll-mt-16 py-[var(--space-section)]">
       <div className="mb-10 border-b border-border pb-5">
-        <h2 className="font-display text-4xl font-black tracking-[-0.03em] text-foreground md:text-[46px]">About</h2>
+        <h2 className="font-display text-3xl font-black tracking-[-0.03em] text-foreground">About</h2>
       </div>
-      <div className="border-t border-border">
+      {/*below the lg width the four titles do not fit on one line, so there they stand one per row*/}
+      <div role="tablist" aria-label="About" className="flex flex-col border-t border-border lg:flex-row lg:gap-x-9 lg:border-b lg:border-t-0">
         {instructions.map((instruction, index) => (
-          <div key={index} className="border-b border-border">
-            <button
-              onClick={() => onToggle(index)}
-              aria-expanded={expandedInstructions.includes(index)}
-              className="portfolio-control group inline-flex w-full items-center justify-start gap-6 py-6 text-left"
-            >
-              <span className="flex-1 text-lg font-medium text-foreground transition-transform duration-300 group-hover:translate-x-1 md:text-xl">
-                {instruction.title}
-              </span>
-              {expandedInstructions.includes(index) ? (
-                <Minus className="h-4 w-4 shrink-0 text-muted-foreground" />
-              ) : (
-                <Plus className="h-4 w-4 shrink-0 text-muted-foreground" />
-              )}
-            </button>
-            <AnimatePresence>
-              {expandedInstructions.includes(index) && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-3xl whitespace-pre-wrap pb-8 leading-relaxed text-muted-foreground">
-                    {instruction.content}
-                  </p>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
+          <button
+            key={index}
+            role="tab"
+            id={`instruction-tab-${index}`}
+            aria-selected={index === activeIndex}
+            aria-controls={`instruction-panel-${index}`}
+            onClick={() => setActiveIndex(index)}
+            //the negative margin puts the dark line of the open tab on top of the grey rule under it
+            className={`portfolio-control border-b py-3.5 text-left text-lg font-medium transition-colors lg:-mb-px lg:border-b-2 lg:pb-3 lg:pt-0 ${
+              index === activeIndex
+                ? '-mb-px border-b-2 border-foreground text-foreground'
+                : 'border-border text-muted-foreground hover:text-foreground lg:border-transparent'
+            }`}
+          >
+            {instruction.title}
+          </button>
+        ))}
+      </div>
+      {/*all texts lie in one grid cell, so the section keeps the height of the longest and nothing jumps on a switch*/}
+      <div className="grid pt-7">
+        {instructions.map((instruction, index) => (
+          <p
+            key={index}
+            role="tabpanel"
+            id={`instruction-panel-${index}`}
+            aria-labelledby={`instruction-tab-${index}`}
+            className={`col-start-1 row-start-1 max-w-3xl whitespace-pre-wrap leading-relaxed text-muted-foreground ${
+              index === activeIndex ? '' : 'invisible'
+            }`}
+          >
+            {instruction.content}
+          </p>
         ))}
       </div>
     </section>
