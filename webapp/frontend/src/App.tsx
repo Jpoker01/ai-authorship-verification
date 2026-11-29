@@ -54,7 +54,7 @@ function App() {
     setError(null);
     try {
       const response = await predictAuthorship(text1, text2);
-      const percentage = Math.round(response.same_author_probability * 100);
+      const percentage = Math.round(response.score * 100);
       setResult(percentage);
     } catch (err) {
       if (err instanceof ApiError) {
