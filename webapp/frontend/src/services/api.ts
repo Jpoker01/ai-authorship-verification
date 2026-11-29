@@ -40,8 +40,11 @@ export async function predictAuthorship(
   text2: string
 ): Promise<PredictionResponse> {
   try {
-    var text1_length = text1.trim().length;
-    var text2_length = text2.trim().length;
+    //the trimmed texts are both checked and sent, so the backend counts the same characters
+    const trimmedText1 = text1.trim();
+    const trimmedText2 = text2.trim();
+    const text1_length = trimmedText1.length;
+    const text2_length = trimmedText2.length;
 
     if (text1_length < MIN_CHAR_COUNT ||  text2_length < MIN_CHAR_COUNT) {
       throw new ApiError(`Text has less then ${MIN_CHAR_COUNT} characters. Please provide longer text.`);
@@ -56,8 +59,8 @@ export async function predictAuthorship(
       },
       //convert to JSON
       body: JSON.stringify({
-        text1,
-        text2,
+        text1: trimmedText1,
+        text2: trimmedText2,
       }),
     });
 
