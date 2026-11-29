@@ -12,7 +12,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@supabase/supabase-js": "^2.57.4",
     "framer-motion": "^12.27.0",
     "lucide-react": "^0.562.0",
     "mammoth": "1.13.0",
