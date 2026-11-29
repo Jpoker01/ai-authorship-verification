@@ -99,23 +99,23 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
       className="portfolio-field seam-cell relative flex flex-col p-6"
     >
       {isDragging && !isLoading && (
-        <div className="pointer-events-none absolute inset-2 z-10 flex items-center justify-center rounded border-2 border-dashed border-foreground bg-muted opacity-90">
-          <span className="font-nav text-2xl tracking-[0.06em] text-foreground">Drop the file to add its text</span>
+        <div className="pointer-events-none absolute inset-2 z-10 flex items-center justify-center rounded-2xl border-2 border-dashed border-accent bg-muted opacity-90">
+          <span className="font-display text-2xl font-bold tracking-[-0.03em] text-foreground">Drop the file to add its text</span>
         </div>
       )}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <label htmlFor={id} className="text-xs font-medium text-foreground">
+        <label htmlFor={id} className="text-sm font-semibold text-foreground">
           {label}
         </label>
         <div className="flex items-center gap-4">
-          <span className={`text-xs tabular-nums ${getCharCountClass()}`}>
+          <span className={`text-sm tabular-nums ${getCharCountClass()}`}>
             {getCharCountMessage()}
           </span>
           <button
             type="button"
             onClick={() => fileInput.current?.click()}
             disabled={isLoading}
-            className="text-xs font-medium text-foreground underline underline-offset-4 hover:text-muted-foreground disabled:opacity-30"
+            className="text-sm font-semibold text-foreground underline underline-offset-4 hover:text-muted-foreground disabled:opacity-30"
           >
             {isLoading ? 'Loading...' : 'Load file'}
           </button>

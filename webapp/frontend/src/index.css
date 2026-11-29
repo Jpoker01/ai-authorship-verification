@@ -2,7 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Light, monochrome "paper" palette. */
+/* Light "paper" palette with one orange accent. */
 :root {
   --background: oklch(0.985 0 0);
   --foreground: oklch(0.16 0 0);
@@ -11,6 +11,8 @@
   --muted: oklch(0.955 0 0);
   --muted-foreground: oklch(0.48 0 0);
   --subtle-foreground: oklch(0.64 0 0);
+  --accent: oklch(0.548 0.157 44.1);
+  --accent-foreground: oklch(1 0 0);
   --destructive: oklch(0.55 0.2 27);
   --destructive-soft: oklch(0.97 0.02 27);
   --success: oklch(0.55 0.13 155);
@@ -18,18 +20,15 @@
   --border: oklch(0.9 0 0);
   --ring: oklch(0.45 0 0);
 
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", monospace;
-  --font-nav: "Bebas Neue", "Inter", system-ui, sans-serif;
-  --font-display: "DM Sans", "Inter", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
 
   --radius: 2px;
-  --radius-control: 4px;
+  --radius-control: 12px;
   --space-section: clamp(72px, 10vw, 120px);
   --space-section-tight: clamp(32px, 4vw, 56px);
   --motion-interaction: 300ms;
   --ease-interaction: cubic-bezier(0.4, 0, 0.2, 1);
-  --shadow-mark: 0 12px 30px -12px color-mix(in oklab, var(--foreground) 45%, transparent);
 }
 
 @layer base {
@@ -37,7 +36,6 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-feature-settings: "ss01", "cv11";
   }
   ::selection { background: var(--foreground); color: var(--background); }
 }
@@ -80,10 +78,18 @@
 .portfolio-action {
   border-radius: var(--radius-control);
   padding: 8px 16px;
-  font-family: var(--font-display);
   font-size: 15px;
   font-weight: 600;
-  text-transform: uppercase;
+}
+/* The one filled button of a section. */
+.portfolio-primary {
+  padding: 14px 24px;
+  background: var(--accent);
+  color: var(--accent-foreground);
+  transition-property: background-color;
+}
+.portfolio-primary:hover {
+  background: color-mix(in oklab, var(--accent) 85%, var(--foreground));
 }
 /* Inverted highlight: a solid wipe that travels left to right, inverting the label. */
 .portfolio-wipe {
@@ -143,20 +149,19 @@
   border-radius: var(--radius-control);
 }
 
-/* Monogram: an open ring that closes into a solid disc on hover. */
+/* Monogram: a solid disc in the accent color. */
 .portfolio-mark {
   height: 44px;
   width: 44px;
   border-radius: 9999px;
-  border: 1.5px solid var(--foreground);
-  background: transparent;
-  font-family: var(--font-mono);
+  background: var(--accent);
+  color: var(--accent-foreground);
+  font-family: var(--font-display);
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   letter-spacing: 0.06em;
   padding-left: 0.06em;
-  box-shadow: var(--shadow-mark);
-  transition-property: transform, border-color;
+  transition-property: transform;
   transition-duration: var(--motion-interaction);
   transition-timing-function: var(--ease-interaction);
 }
@@ -166,7 +171,6 @@
 .portfolio-mark:focus-visible {
   outline: 1px solid var(--ring);
   outline-offset: 4px;
-  box-shadow: var(--shadow-mark);
 }
 .portfolio-field {
   transition: background-color var(--motion-interaction) var(--ease-interaction);

@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer className="border-t border-border px-6 py-8 md:px-10 lg:px-16">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-[11px] text-muted-foreground sm:flex-row">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-xs text-muted-foreground sm:flex-row">
         <span>© {new Date().getFullYear()} Jiří Pokorný</span>
         <div className="flex items-center gap-6">
           <a

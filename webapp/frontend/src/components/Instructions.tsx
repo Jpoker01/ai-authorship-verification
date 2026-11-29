@@ -21,7 +21,7 @@ export function Instructions({
   return (
     <section id="instructions-section" className="mt-[var(--space-section-tight)] scroll-mt-16 py-[var(--space-section)]">
       <div className="mb-10 border-b border-border pb-5">
-        <h2 className="font-nav text-4xl tracking-[0.06em] text-foreground md:text-5xl">About</h2>
+        <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-foreground md:text-[46px]">About</h2>
       </div>
       <div className="border-t border-border">
         {instructions.map((instruction, index) => (
