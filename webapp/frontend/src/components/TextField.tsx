@@ -40,7 +40,13 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
     setLoadError(null);
     setIsLoading(true);
     try {
-      onChange(await readTextFile(file, MAX_CHAR_COUNT));
+      const fileText = await readTextFile(file, MAX_CHAR_COUNT);
+      //a further file is added after the text already in the field
+      if (value.trim() === '') {
+        onChange(fileText);
+      } else {
+        onChange(`${value.trimEnd()}\n\n${fileText}`);
+      }
     } catch (error) {
       setLoadError(error instanceof FileLoadError ? error.message : 'The file could not be read.');
     } finally {
@@ -58,7 +64,8 @@ export function TextField({ id, label, placeholder, value, onChange }: TextField
   const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
     event.preventDefault();
     const file = event.dataTransfer.files[0];
-    if (file) loadFile(file);
+    //a drop during loading would add its text to the old value and lose the loading file
+    if (file && !isLoading) loadFile(file);
   };
 
   return (
