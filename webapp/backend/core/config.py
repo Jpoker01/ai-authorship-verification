@@ -6,9 +6,9 @@ CLASSIFIER_PATH = MODEL_DIR / "classifier.pkl"
 MODEL_INFO_PATH = MODEL_DIR / "model_info.json"
 
 MAX_TEXT_LENGTH = 100_000
-MIN_TEXT_LENGTH = 10_000
+MIN_TEXT_LENGTH = 20_000
 
-# Distinct vocabulary words; every 10 000-character English sample measured had 224+
+# Distinct vocabulary words; every 20 000-character English sample measured had 312+
 MIN_KNOWN_WORDS = 200
 # Python's html.parser slows down quadratically with the number of unclosed tags
 MAX_LESS_THAN_SIGNS = 300

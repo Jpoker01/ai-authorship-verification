@@ -4,7 +4,7 @@ import joblib
 import numpy as np
 import pytest
 from core import ml
-from core.config import MAX_LESS_THAN_SIGNS, MAX_OPENING_BRACKETS
+from core.config import MAX_LESS_THAN_SIGNS, MAX_OPENING_BRACKETS, MIN_KNOWN_WORDS
 from fastapi.testclient import TestClient
 from main import app
 from schemas.prediction import ModelDescription
@@ -28,6 +28,13 @@ CLEAN_TEXT_CASES = [
     ("Ab 9,\t'\n  \x1c", "Ab 9,\t'\n  \x1c"),
     ("café", "caf"),
 ]
+
+
+def make_text(first_word: int, n_words: int) -> str:
+    """Return a synthetic text of n_words different words from the model's vocabulary."""
+    vocabulary = ml.load_models().vectorizer.get_feature_names_out()
+    words = vocabulary[first_word : first_word + n_words]
+    return " ".join(words)
 
 
 class DisagreeingClassifier:
@@ -103,7 +110,7 @@ def test_clean_text(text: str, expected: str) -> None:
 
 def test_predict_probability_uses_the_cached_models() -> None:
     """A prediction takes the models from load_models instead of reading the files again."""
-    text = "the cat sat on the mat and looked at the dog " * 20
+    text = make_text(0, MIN_KNOWN_WORDS)
     with patch("core.ml.load_models", wraps=ml.load_models) as spy_load_models:
         ml.predict_probability(text, text)
     spy_load_models.assert_called_once_with()
@@ -111,7 +118,7 @@ def test_predict_probability_uses_the_cached_models() -> None:
 
 def test_predict_probability_cleans_the_texts_before_vectorizing() -> None:
     """Markup and [...] blocks removed by the cleaning do not change the score."""
-    text = "the cat sat on the mat and looked at the dog " * 20
+    text = make_text(0, MIN_KNOWN_WORDS)
     markup = '<div class="story">[the first chapter of the story]</div>' * 50
     text_with_markup = markup + text
     score = ml.predict_probability(text, text)
@@ -142,7 +149,7 @@ def test_clean_submitted_text_rejects_unsupported_markup(text: str) -> None:
 
 def test_predict_probability_rejects_unsupported_markup_in_either_text() -> None:
     """Both texts go through the markup checks before they are vectorized."""
-    text = "the cat sat on the mat and looked at the dog " * 20
+    text = make_text(0, MIN_KNOWN_WORDS)
     unsupported_text = "<a " * (MAX_LESS_THAN_SIGNS + 1)
     with pytest.raises(ml.UnsupportedTextError):
         ml.predict_probability(unsupported_text, text)
@@ -158,8 +165,8 @@ def test_model_info_names_a_known_combination() -> None:
 
 def test_predict_probability_uses_the_combination_of_the_models() -> None:
     """An element-wise model gets the element-wise product of the two vectors."""
-    text1 = "the cat sat on the mat and looked at the dog " * 20
-    text2 = "a bird flew over the house and sang in the morning " * 20
+    text1 = make_text(0, MIN_KNOWN_WORDS)
+    text2 = make_text(MIN_KNOWN_WORDS, MIN_KNOWN_WORDS)
     real_models = ml.load_models()
     element_wise_models = real_models._replace(combination="element-wise")
     vector1 = real_models.vectorizer.transform([ml.clean_text(text1)])
@@ -190,8 +197,8 @@ def test_load_models_refuses_an_unknown_combination(
 
 def test_predict_returns_the_decision_score_and_model_description() -> None:
     """The result holds the decision, the score and every field of the model description."""
-    text1 = "the cat sat on the mat and looked at the dog " * 20
-    text2 = "a bird flew over the house and sang in the morning " * 20
+    text1 = make_text(0, MIN_KNOWN_WORDS)
+    text2 = make_text(MIN_KNOWN_WORDS, MIN_KNOWN_WORDS)
     models = ml.load_models()
 
     result = ml.predict(text1, text2)
@@ -203,7 +210,7 @@ def test_predict_returns_the_decision_score_and_model_description() -> None:
 
 def test_predict_takes_the_decision_from_the_classifier() -> None:
     """The decision comes from classifier.predict, not from cutting the score at 0.5."""
-    text = "the cat sat on the mat and looked at the dog " * 20
+    text = make_text(0, MIN_KNOWN_WORDS)
     real_models = ml.load_models()
     disagreeing_models = real_models._replace(classifier=DisagreeingClassifier())
 
