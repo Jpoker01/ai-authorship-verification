@@ -41,7 +41,7 @@ function App() {
         });
       }
       //if instruction not in instructions, add it
-      var copy = prev.slice();
+      const copy = prev.slice();
       copy.push(index);
       return copy;
     });
