@@ -149,24 +149,18 @@
   border-radius: var(--radius-control);
 }
 
-/* Monogram: a solid disc in the accent color. */
+/* Monogram: the favicon as a home button that grows on hover. */
 .portfolio-mark {
   height: 44px;
   width: 44px;
-  border-radius: 9999px;
-  background: var(--accent);
-  color: var(--accent-foreground);
-  font-family: var(--font-display);
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  padding-left: 0.06em;
+  border-radius: 10px;
   transition-property: transform;
   transition-duration: var(--motion-interaction);
   transition-timing-function: var(--ease-interaction);
 }
-.portfolio-mark:hover {
-  transform: scale(1.06);
+.portfolio-mark:hover,
+.portfolio-mark:focus-visible {
+  transform: scale(1.12);
 }
 .portfolio-mark:focus-visible {
   outline: 1px solid var(--ring);
