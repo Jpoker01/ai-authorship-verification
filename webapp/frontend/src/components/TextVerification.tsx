@@ -1,4 +1,6 @@
+import { useEffect } from 'react';
 import { MIN_CHAR_COUNT, MAX_CHAR_COUNT } from '../services/config';
+import { TextField } from './TextField';
 
 interface TextVerificationProperties{
   text1: string;
@@ -25,24 +27,16 @@ export function TextVerification({
   const isText2Valid = text2Length >= MIN_CHAR_COUNT && text2Length <= MAX_CHAR_COUNT;
   const canAnalyze = isText1Valid && isText2Valid && !isAnalyzing;
 
-  const getCharCountClass = (length: number) => {
-    if (length === 0) return 'text-muted-foreground';
-    if (length < MIN_CHAR_COUNT || length > MAX_CHAR_COUNT) return 'text-destructive';
-    return 'text-success';
-  };
-
-  const getCharCountMessage = (length: number) => {
-    if (length === 0) {
-      return `min ${MIN_CHAR_COUNT.toLocaleString()} · max ${MAX_CHAR_COUNT.toLocaleString()}`;
-    }
-    if (length < MIN_CHAR_COUNT) {
-      return `${length.toLocaleString()} / ${MIN_CHAR_COUNT.toLocaleString()}`;
-    }
-    if (length > MAX_CHAR_COUNT) {
-      return `${length.toLocaleString()} / ${MAX_CHAR_COUNT.toLocaleString()}`;
-    }
-    return `${length.toLocaleString()} ✓`;
-  };
+  //a file dropped next to a text field would otherwise be opened by the browser instead of the page
+  useEffect(() => {
+    const preventDefault = (event: DragEvent) => event.preventDefault();
+    window.addEventListener('dragover', preventDefault);
+    window.addEventListener('drop', preventDefault);
+    return () => {
+      window.removeEventListener('dragover', preventDefault);
+      window.removeEventListener('drop', preventDefault);
+    };
+  }, []);
 
   return (
     <section id="verification-section" className="scroll-mt-16 pt-[var(--space-section-tight)]">
@@ -50,46 +44,24 @@ export function TextVerification({
         <h2 className="font-nav text-4xl tracking-[0.06em] text-foreground md:text-5xl">Verify</h2>
       </div>
       <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-xl lg:grid-cols-2">
-        <div className="portfolio-field seam-cell flex flex-col p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="text1" className="text-xs font-medium text-foreground">
-              Text A
-            </label>
-            <span className={`text-xs tabular-nums ${getCharCountClass(text1Length)}`}>
-              {getCharCountMessage(text1Length)}
-            </span>
-          </div>
-          <textarea
-            id="text1"
-            value={text1}
-            onChange={(e) => onText1Change(e.target.value)}
-            placeholder="Paste the first text here..."
-            className="h-80 w-full resize-none bg-transparent text-[15px] leading-relaxed text-foreground placeholder:text-subtle-foreground"
-          />
-        </div>
-
-        <div className="portfolio-field seam-cell flex flex-col p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-            <label htmlFor="text2" className="text-xs font-medium text-foreground">
-              Text B
-            </label>
-            <span className={`text-xs tabular-nums ${getCharCountClass(text2Length)}`}>
-              {getCharCountMessage(text2Length)}
-            </span>
-          </div>
-          <textarea
-            id="text2"
-            value={text2}
-            onChange={(e) => onText2Change(e.target.value)}
-            placeholder="Paste the second text here..."
-            className="h-80 w-full resize-none bg-transparent text-[15px] leading-relaxed text-foreground placeholder:text-subtle-foreground"
-          />
-        </div>
+        <TextField
+          id="text1"
+          label="Text A"
+          placeholder="Paste the first text here or drop a file..."
+          value={text1}
+          onChange={onText1Change}
+        />
+        <TextField
+          id="text2"
+          label="Text B"
+          placeholder="Paste the second text here or drop a file..."
+          value={text2}
+          onChange={onText2Change}
+        />
       </div>
-
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <p className="text-xs text-muted-foreground">
-          English only · {MIN_CHAR_COUNT.toLocaleString()} - {MAX_CHAR_COUNT.toLocaleString()} characters each
+          English only · {MIN_CHAR_COUNT.toLocaleString()} - {MAX_CHAR_COUNT.toLocaleString()} characters each · .txt, .docx or .pdf (text layer only)
         </p>
         <button
           onClick={() => {
