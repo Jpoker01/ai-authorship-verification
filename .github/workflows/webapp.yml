@@ -1,0 +1,39 @@
+# Tests of the web app backend, kept apart from ci.yml so the experiment checks stay untouched
+name: Web app
+
+on:
+  push:
+    branches: [v2]
+    paths:
+      - "webapp/backend/**"
+      - ".github/workflows/webapp.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "webapp/backend/**"
+      - ".github/workflows/webapp.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webapp-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp/backend
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+          version: "0.13.7"
+      - run: uv lock --check
+      - run: uv sync --frozen           # Python 3.11.13 from .python-version
+      - run: uv run --frozen pytest

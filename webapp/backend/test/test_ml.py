@@ -108,6 +108,13 @@ def test_clean_text(text: str, expected: str) -> None:
     assert ml.clean_text(text) == expected
 
 
+def test_clean_text_keeps_the_text_after_an_unclosed_end_tag() -> None:
+    """The text after "</3" survives, as on the Python patch that cleaned the training data."""
+    text = "I love you </3 so much. The end of it"
+    # html.parser drops everything after an unclosed "</" from Python 3.11.14 on
+    assert ml.clean_text(text) == "I love you 3 so much The end of it"
+
+
 def test_predict_probability_uses_the_cached_models() -> None:
     """A prediction takes the models from load_models instead of reading the files again."""
     text = make_text(0, MIN_KNOWN_WORDS)
