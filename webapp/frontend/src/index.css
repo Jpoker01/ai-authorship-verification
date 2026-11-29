@@ -20,8 +20,8 @@
   --border: oklch(0.9 0 0);
   --ring: oklch(0.45 0 0);
 
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-display: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Red Hat Display", "IBM Plex Sans", system-ui, sans-serif;
 
   --radius: 2px;
   --radius-control: 12px;
@@ -91,62 +91,34 @@
 .portfolio-primary:hover {
   background: color-mix(in oklab, var(--accent) 85%, var(--foreground));
 }
-/* Inverted highlight: a solid wipe that travels left to right, inverting the label. */
-.portfolio-wipe {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+.portfolio-nav-link {
+  padding-inline: 8px;
+  border-radius: var(--radius-control);
 }
-.portfolio-wipe::before {
+/* The underline draws in from the left on hover and leaves to the right. */
+.portfolio-underline {
+  position: relative;
+}
+.portfolio-underline::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: var(--foreground);
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 1.5px;
+  background: currentColor;
   transform: scaleX(0);
-  transform-origin: left center;
+  transform-origin: right center;
   transition: transform var(--motion-interaction) var(--ease-interaction);
 }
-.portfolio-wipe:hover::before,
-.portfolio-wipe:focus-visible::before {
+.portfolio-nav-link:hover .portfolio-underline::after,
+.portfolio-nav-link:focus-visible .portfolio-underline::after {
   transform: scaleX(1);
+  transform-origin: left center;
 }
-.portfolio-wipe-label {
-  position: relative;
-  z-index: 1;
-  color: transparent;
-  background-image:
-    linear-gradient(var(--background), var(--background)),
-    linear-gradient(var(--foreground), var(--foreground));
-  background-repeat: no-repeat;
-  background-position: left center, left center;
-  background-size: 0% 100%, 100% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  transition: background-size var(--motion-interaction) var(--ease-interaction);
-}
-.portfolio-wipe:hover .portfolio-wipe-label,
-.portfolio-wipe:focus-visible .portfolio-wipe-label {
-  background-size: 100% 100%, 100% 100%;
-}
-.portfolio-wipe svg {
-  position: relative;
-  z-index: 1;
-  color: var(--foreground);
-  transition: color 120ms var(--ease-interaction);
-}
-.portfolio-wipe:hover svg,
-.portfolio-wipe:focus-visible svg {
-  color: var(--background);
-  transition-delay: 180ms;
-}
-@supports not ((-webkit-background-clip: text) or (background-clip: text)) {
-  .portfolio-wipe-label { background: none; color: var(--foreground); }
-  .portfolio-wipe:hover .portfolio-wipe-label { color: var(--background); }
-}
-
-.portfolio-nav-link {
-  padding-inline: 14px;
-  border-radius: var(--radius-control);
+/* three links and the mark have to fit a 320px phone, wider screens get more room */
+@media (min-width: 640px) {
+  .portfolio-nav-link { padding-inline: 14px; }
 }
 
 /* Monogram: the favicon as a home button that grows on hover. */
