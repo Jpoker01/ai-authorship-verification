@@ -44,7 +44,7 @@ export function TextVerification({
   return (
     <section id="verification-section" className="scroll-mt-16 pt-[var(--space-section-tight)]">
       <div className="mb-10 border-b border-border pb-5">
-        <h2 className="font-display text-4xl font-bold tracking-[-0.03em] text-foreground md:text-[46px]">Verify</h2>
+        <h2 className="font-display text-4xl font-black tracking-[-0.03em] text-foreground md:text-[46px]">Verify</h2>
       </div>
       <div className="seam-grid grid grid-cols-1 overflow-hidden rounded-[20px] lg:grid-cols-2">
         <TextField

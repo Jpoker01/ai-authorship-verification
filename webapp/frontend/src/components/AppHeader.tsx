@@ -33,47 +33,47 @@ export function AppHeader() {
               <path d="M49.8 19.7Q51.3 19.7 52.5 20.4Q53.6 21 54.4 22.2Q55.2 23.4 55.6 25Q56 26.5 56 28.3Q56 30.7 55.1 33.5Q54.3 36.3 52.7 38.8Q51 41.2 48.7 42.8Q46.4 44.3 43.4 44.3Q41.3 44.3 39.9 43.4Q38.6 42.5 38 40.9Q37.4 39.2 37.4 37Q37.4 35.7 37.5 34.1Q37.6 32.5 37.8 30.8Q37.9 29.1 38 27.6Q38.1 26.1 38.1 25.3Q38.1 24.5 37.9 24.3Q37.6 24.1 37.4 24.1Q36.9 24.1 36.3 24.9Q35.7 25.7 35.1 27.8L32.6 27Q32.8 26.1 33.3 24.8Q33.8 23.5 34.7 22.3Q35.6 21.2 36.9 20.4Q38.1 19.7 39.7 19.7Q41.5 19.7 42.5 20.4Q43.5 21.2 43.9 22.4Q44.2 23.6 44.2 25.1Q44.2 26.7 44.1 28.5Q44 30.2 43.8 32.1Q43.6 33.9 43.5 35.5Q43.4 37 43.4 38.1Q43.4 38.6 43.5 39.2Q43.6 39.8 44 40.3Q44.3 40.8 45.1 40.8Q46.4 40.7 47.7 39.8Q49 38.9 50.1 37.2Q51.2 35.5 51.8 33.4Q52.5 31.1 52.5 28.7Q52.5 28.2 52.4 27.6Q52.3 27.1 52.1 26.6Q52 26.1 51.8 25.7Q51.6 25.3 51.3 25.1Q50.9 25.4 50.4 25.6Q49.8 25.9 49.1 25.9Q48.2 25.9 47.2 25.2Q46.2 24.5 46.2 23Q46.2 22.3 46.5 21.5Q46.9 20.8 47.7 20.2Q48.5 19.7 49.8 19.7Z" />
             </svg>
           </button>
-          <div className="flex items-center gap-2 md:gap-3">
-            <button
-              onClick={() => scrollToSection('verification-section')}
-              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center text-[15px] font-semibold"
-            >
-              <span className="portfolio-wipe-label">Verify</span>
-            </button>
+          <div className="flex items-center gap-1 md:gap-3">
             <button
               onClick={() => scrollToSection('instructions-section')}
-              className="portfolio-control portfolio-wipe portfolio-nav-link inline-flex items-center justify-center text-[15px] font-semibold"
+              className="portfolio-control portfolio-nav-link inline-flex items-center justify-center gap-1 text-[15px] font-semibold sm:text-[16px]"
             >
-              <span className="portfolio-wipe-label">About</span>
+              <span className="portfolio-underline">About</span>
             </button>
+            <a
+              href="https://theses.cz/id/e4dx2c/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="portfolio-control portfolio-nav-link inline-flex items-center justify-center gap-1 text-[15px] font-semibold sm:text-[16px]"
+            >
+              <span className="portfolio-underline">Thesis</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
             <a
               href="https://github.com/Jpoker01/ai-authorship-verification"
               target="_blank"
               rel="noopener noreferrer"
-              className="portfolio-control portfolio-wipe portfolio-nav-link hidden items-center justify-center gap-1 text-[15px] font-semibold sm:inline-flex"
+              className="portfolio-control portfolio-nav-link inline-flex items-center justify-center gap-1 text-[15px] font-semibold sm:text-[16px]"
             >
-              <span className="portfolio-wipe-label">GitHub</span>
+              <span className="portfolio-underline">GitHub</span>
               <ArrowUpRight className="h-4 w-4" />
             </a>
           </div>
         </div>
       </nav>
 
-      <header className="flex min-h-[78svh] flex-col justify-center px-6 py-[var(--space-section)] md:px-10 lg:px-16">
+      <header className="px-6 pb-10 pt-32 md:px-10 md:pt-36 lg:px-16">
         <div className="mx-auto w-full max-w-6xl">
-          <p className="animate-fade-up text-xl font-medium text-foreground md:text-2xl">
-            Diploma thesis project
-          </p>
-          <h1 className="animate-fade-up mt-6 font-display text-5xl/[0.98] font-extrabold tracking-[-0.04em] text-foreground [animation-delay:100ms] sm:text-7xl/[0.98] lg:text-[108px]/[0.98]">
+          <h1 className="animate-fade-up font-display text-5xl/[0.98] font-black tracking-[-0.04em] text-foreground sm:text-7xl/[0.98] lg:text-[108px]/[0.98]">
             Authorship
             <br />
             <span className="font-light">Verification</span>
           </h1>
-          <p className="animate-fade-up mt-8 max-w-xl text-lg leading-relaxed text-muted-foreground [animation-delay:200ms]">
-            Estimating the likelihood that two texts were written by the same individual, using
-            selected artificial intelligence methods.
+          <p className="animate-fade-up mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground [animation-delay:100ms]">
+            A diploma thesis project that estimates the likelihood that two texts were written by
+            the same individual, using selected artificial intelligence methods.
           </p>
-          <div className="animate-fade-up mt-10 flex flex-wrap items-center gap-8 [animation-delay:300ms]">
+          <div className="animate-fade-up mt-8 flex flex-wrap items-center gap-8 [animation-delay:200ms]">
             <button
               onClick={() => scrollToSection('verification-section')}
               className="portfolio-control portfolio-action portfolio-primary group inline-flex items-center justify-center gap-2"
