@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 MODEL_DIR = Path(__file__).parent.parent / "models"
@@ -14,3 +15,7 @@ MIN_KNOWN_WORDS = 200
 MAX_LESS_THAN_SIGNS = 300
 # Python's re scans from every "[" to the next "]", so unclosed "[" cost quadratic time
 MAX_OPENING_BRACKETS = 300
+
+
+# Comma-separated frontend origins, without spaces; the default is the Vite development server
+ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "http://localhost:5173").split(",")
