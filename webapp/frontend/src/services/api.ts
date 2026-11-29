@@ -5,8 +5,18 @@ export interface PredictionRequest {
   text2: string;
 }
 
+//description of the served model and its results on the test set
+export interface ModelInfo {
+  name: string;
+  test_f1: number;
+  test_accuracy: number;
+  test_pairs: number;
+}
+
 export interface PredictionResponse {
-    score: number;
+  same_author: boolean;
+  score: number;
+  model: ModelInfo;
 }
 
 export class ApiError extends Error {
