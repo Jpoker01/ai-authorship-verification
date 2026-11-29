@@ -65,3 +65,18 @@ def test_cors_sends_no_credentials_header(client: TestClient) -> None:
     response = client.get("/health", headers=headers)
 
     assert "access-control-allow-credentials" not in response.headers
+
+
+def test_cors_preflight_allows_the_prediction_request(client: TestClient) -> None:
+    """The browser's preflight for POST /predict/ with a JSON body is accepted."""
+    allowed_origin = config.ALLOWED_ORIGINS[0]
+    headers = {
+        "Origin": allowed_origin,
+        "Access-Control-Request-Method": "POST",
+        "Access-Control-Request-Headers": "content-type",
+    }
+
+    response = client.options("/predict/", headers=headers)
+
+    assert response.status_code == status.HTTP_200_OK
+    assert response.headers["access-control-allow-origin"] == allowed_origin
