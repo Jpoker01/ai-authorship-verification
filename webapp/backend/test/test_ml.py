@@ -244,3 +244,37 @@ def test_predict_probability_rejects_too_few_known_words_in_either_text() -> Non
         ml.predict_probability(short_text, text)
     with pytest.raises(ml.UnsupportedTextError):
         ml.predict_probability(text, short_text)
+
+
+def test_predict_needs_200_known_words() -> None:
+    """Texts with 200 different known words are scored, a text with 199 is refused."""
+    text = make_text(0, 200)
+    short_text = make_text(200, 199)
+
+    result = ml.predict(text, text)
+
+    assert 0.0 <= result["score"] <= 1.0
+    with pytest.raises(ml.UnsupportedTextError):
+        ml.predict(short_text, text)
+
+
+def test_clean_submitted_text_allows_300_less_than_signs() -> None:
+    """A text with 300 "<" is cleaned, a text with 301 is refused."""
+    text = "<a " * 300
+    long_text = "<a " * 301
+
+    ml.clean_submitted_text(text)
+
+    with pytest.raises(ml.UnsupportedTextError):
+        ml.clean_submitted_text(long_text)
+
+
+def test_clean_submitted_text_allows_300_opening_brackets() -> None:
+    """A text with 300 "[" is cleaned, a text with 301 is refused."""
+    text = "[" * 300
+    long_text = "[" * 301
+
+    ml.clean_submitted_text(text)
+
+    with pytest.raises(ml.UnsupportedTextError):
+        ml.clean_submitted_text(long_text)

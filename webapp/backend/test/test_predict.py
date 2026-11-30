@@ -265,3 +265,29 @@ def test_predict_rejects_texts_just_outside_the_length_limits(
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     mock_predict.assert_not_called()
+
+
+def test_predict_refused_request_does_not_return_the_texts(client, mock_predict):
+    """The 422 for a text over the maximum length names the field and holds no part of the text."""
+    long_text = "a" * 100_001
+    valid_text = "b" * 20_000
+    texts = {"text1": long_text, "text2": valid_text}
+
+    response = client.post("/predict/", json=texts)
+
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    assert response.json()["detail"][0]["loc"] == ["body", "text1"]
+    assert "aaaa" not in response.text
+    mock_predict.assert_not_called()
+
+
+def test_predict_lone_surrogate_returns_422(client, mock_predict):
+    """A text with a character that is not valid Unicode is refused with 422, not with a server error."""
+    # \ud800 is half of a surrogate pair: valid in JSON, but it cannot be encoded as UTF-8
+    body = '{"text1": "\\ud800' + "a" * 20_000 + '", "text2": "' + "b" * 20_000 + '"}'
+    headers = {"Content-Type": "application/json"}
+
+    response = client.post("/predict/", content=body, headers=headers)
+
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    mock_predict.assert_not_called()

@@ -76,12 +76,6 @@ def load_models() -> Models:
     vectorizer_path = MODEL_DIR / VECTORIZER_PATH
     classifier_path = MODEL_DIR / CLASSIFIER_PATH
 
-    if not vectorizer_path.exists():
-        raise FileNotFoundError(f"Vectorizer model not found at {vectorizer_path}. ")
-
-    if not classifier_path.exists():
-        raise FileNotFoundError(f"Classifier model not found at {classifier_path}. ")
-
     # A model saved with another scikit-learn version can silently give other scores
     with warnings.catch_warnings():
         warnings.simplefilter("error", InconsistentVersionWarning)
