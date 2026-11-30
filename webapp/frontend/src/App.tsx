@@ -5,6 +5,7 @@ import type { Instruction } from './components/Instructions';
 import { TextVerification } from './components/TextVerification.tsx';
 import { Results } from './components/Results';
 import { Error } from './components/Error';
+import { Unroll } from './components/Unroll';
 import { Footer } from  './components/Footer'
 
 import { predictAuthorship, ApiError } from './services/api';
@@ -23,7 +24,7 @@ function fillLimits(text: string): string {
 
 const templates: Instruction[] = instructionTemplates;
 const instructions = templates.map(function (template) {
-  const instruction: Instruction = { title: template.title, lead: template.lead, ordered: template.ordered };
+  const instruction: Instruction = { title: template.title, short: template.short, lead: template.lead, ordered: template.ordered };
   if (template.text != null) {
     instruction.text = fillLimits(template.text);
   }
@@ -96,8 +97,16 @@ function App() {
             isAnalyzing={isAnalyzing}
             onAnalyze={handleAnalyze}
           />
-          {error != null && <Error error={error} />}
-          {result !== null && <Results result={result} />}
+          {error != null && (
+            <Unroll>
+              <Error error={error} />
+            </Unroll>
+          )}
+          {result !== null && (
+            <Unroll>
+              <Results result={result} />
+            </Unroll>
+          )}
           <Instructions instructions={instructions} />
         </div>
       </main>

@@ -9,6 +9,8 @@ interface InstructionItem {
 //a tab holds a lead sentence, a text, a list of items, or any mix of them
 export interface Instruction {
   title: string;
+  //the name on the tab, the full title stands above the text
+  short: string;
   lead?: string;
   text?: string;
   ordered?: boolean;
@@ -67,8 +69,7 @@ export function Instructions({ instructions }: InstructionsProperties) {
       <div className="mb-10 border-b border-border pb-5">
         <h2 className="font-display text-3xl font-black tracking-[-0.03em] text-foreground">About</h2>
       </div>
-      {/*below the lg width the titles do not fit on one line, so there they stand one per row*/}
-      <div role="tablist" aria-label="About" className="flex flex-col border-t border-border lg:flex-row lg:gap-x-9 lg:border-b lg:border-t-0">
+      <div role="tablist" aria-label="About" className="flex gap-x-7 border-b border-border lg:gap-x-9">
         {instructions.map((instruction, index) => (
           <button
             key={index}
@@ -83,14 +84,12 @@ export function Instructions({ instructions }: InstructionsProperties) {
             }}
             onClick={() => setActiveIndex(index)}
             onKeyDown={handleKeyDown}
-            //the negative margin puts the dark line of the open tab on top of the grey rule under it
-            className={`portfolio-control border-b py-3.5 text-left text-lg font-medium transition-colors lg:-mb-px lg:border-b-2 lg:pb-3 lg:pt-0 ${
-              index === activeIndex
-                ? '-mb-px border-b-2 border-foreground text-foreground'
-                : 'border-border text-muted-foreground hover:text-foreground lg:border-transparent'
+            className={`portfolio-control relative pb-3 text-left text-base font-medium transition-colors lg:text-lg ${
+              index === activeIndex ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
-            {instruction.title}
+            {instruction.short}
+            <span aria-hidden="true" className="about-tab-bar bg-accent" />
           </button>
         ))}
       </div>
@@ -106,6 +105,7 @@ export function Instructions({ instructions }: InstructionsProperties) {
               index === activeIndex ? '' : 'invisible'
             }`}
           >
+            <h3 className="mb-3 text-lg font-semibold text-foreground">{instruction.title}</h3>
             {instruction.lead != null && <p>{instruction.lead}</p>}
             {instruction.text != null && <p className="mt-3">{instruction.text}</p>}
             {instruction.items != null && <InstructionList ordered={instruction.ordered === true} items={instruction.items} />}

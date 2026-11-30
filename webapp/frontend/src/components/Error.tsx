@@ -7,7 +7,7 @@ export function Error({ error }: ErrorSectionProperties) {
   return (
     <div
       role="alert"
-      className="animate-fade-up mt-10 rounded-[20px] border border-[color-mix(in_oklch,var(--destructive)_18%,transparent)] bg-destructive-soft p-8"
+      className="mt-10 rounded-[20px] border border-[color-mix(in_oklch,var(--destructive)_18%,transparent)] bg-destructive-soft p-8"
     >
       <div className="flex items-center justify-between gap-4">
         <div>

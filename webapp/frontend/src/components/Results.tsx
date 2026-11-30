@@ -32,13 +32,14 @@ export function Results({ result }: ResultsSectionProperties) {
     });
   }, [score]);
   return (
-    <div id="results-section" tabIndex={-1} className="animate-fade-up mt-10 scroll-mt-24 rounded-[20px] border border-border bg-card p-8 outline-none">
+    <div id="results-section" tabIndex={-1} className="mt-10 scroll-mt-24 rounded-[20px] border border-border bg-card p-8 outline-none">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-9">
         <div className="relative h-40 w-40 shrink-0">
           {/*the drawing is turned so that the line starts at the top*/}
           <svg viewBox={`0 0 ${RING_SIZE} ${RING_SIZE}`} fill="none" aria-hidden="true" className="h-full w-full -rotate-90">
             <circle cx={RING_SIZE / 2} cy={RING_SIZE / 2} r={RING_RADIUS} strokeWidth={RING_WIDTH} className="stroke-muted" />
-            {/*pathLength makes the circle 100 units long, so the length of the line is the score itself*/}
+            {/*pathLength makes the circle 100 units long, so the length of the line is the score itself;
+               the line waits until the card is more than half uncovered*/}
             <circle
               cx={RING_SIZE / 2}
               cy={RING_SIZE / 2}
@@ -47,7 +48,7 @@ export function Results({ result }: ResultsSectionProperties) {
               strokeLinecap="round"
               pathLength={100}
               strokeDasharray={`${animatedScore} 100`}
-              className={`transition-[stroke-dasharray] duration-1000 ease-out ${ringClass}`}
+              className={`transition-[stroke-dasharray] delay-[960ms] duration-1000 ease-out ${ringClass}`}
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
