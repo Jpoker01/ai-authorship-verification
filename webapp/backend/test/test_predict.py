@@ -3,7 +3,7 @@ from fastapi import status
 from fastapi.testclient import TestClient
 
 from core import ml
-from core.config import MIN_TEXT_LENGTH
+from core.config import ALLOWED_ORIGINS, MIN_TEXT_LENGTH
 from main import app
 from routers.predict import UNSUPPORTED_TEXT_DETAIL
 
@@ -334,3 +334,14 @@ def test_predict_largest_valid_request_is_under_the_size_limit(client, mock_pred
 
     assert response.status_code == status.HTTP_200_OK
     mock_predict.assert_called_once_with(text, text)
+
+
+def test_predict_413_carries_the_cors_header(client, mock_predict):
+    """The 413 has the CORS header of an allowed origin, so the page can read the answer."""
+    body = make_body(2_000_001)
+    allowed_origin = ALLOWED_ORIGINS[0]
+    headers = {"Content-Type": "application/json", "Origin": allowed_origin}
+
+    response = client.post("/predict/", content=body, headers=headers)
+
+    assert response.headers["access-control-allow-origin"] == allowed_origin
