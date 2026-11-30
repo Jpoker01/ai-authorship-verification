@@ -52,11 +52,12 @@ export function Results({ result }: ResultsSectionProperties) {
             />
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <p className="font-display text-[34px]/none font-extrabold tracking-[-0.04em] text-foreground">
+            {/*the digits are spaced apart, so the decimal point and the numbers do not run together*/}
+            <p className="font-score text-[27px]/none font-bold tracking-[0.03em] text-foreground">
               {shownScore}
-              <span className="ml-0.5 text-[21px] font-normal tracking-normal text-muted-foreground">%</span>
+              <span className="ml-0.5 text-[19px] font-medium tracking-normal text-muted-foreground">%</span>
             </p>
-            <p className="mt-1.5 text-xs text-muted-foreground">model score</p>
+            <p className="mt-1.5 font-score text-sm font-medium text-muted-foreground">model score</p>
           </div>
         </div>
 

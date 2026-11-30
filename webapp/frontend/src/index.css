@@ -22,6 +22,7 @@
 
   --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
   --font-display: "Red Hat Display", "IBM Plex Sans", system-ui, sans-serif;
+  --font-score: "Outfit", "Red Hat Display", system-ui, sans-serif;
 
   --radius: 2px;
   --radius-control: 12px;
