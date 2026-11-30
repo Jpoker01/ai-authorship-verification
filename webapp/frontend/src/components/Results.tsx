@@ -21,6 +21,8 @@ export function Results({ result }: ResultsSectionProperties) {
   const score = result.score * 100;
   const resultText = result.same_author ? 'Same author' : 'Different authors';
   const ringClass = result.same_author ? 'stroke-success' : 'stroke-destructive';
+  //a score that rounds to 100.0 would read as certainty, so the shown number stops at 99.9
+  const shownScore = Math.min(score, 99.9).toFixed(1);
 
   const [animatedScore, setAnimatedScore] = useState(0);
   useEffect(() => {
@@ -30,7 +32,7 @@ export function Results({ result }: ResultsSectionProperties) {
     });
   }, [score]);
   return (
-    <div id="results-section" className="animate-fade-up mt-10 scroll-mt-24 rounded-[20px] border border-border bg-card p-8">
+    <div id="results-section" tabIndex={-1} className="animate-fade-up mt-10 scroll-mt-24 rounded-[20px] border border-border bg-card p-8 outline-none">
       <div className="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-9">
         <div className="relative h-40 w-40 shrink-0">
           {/*the drawing is turned so that the line starts at the top*/}
@@ -50,7 +52,7 @@ export function Results({ result }: ResultsSectionProperties) {
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center">
             <p className="font-display text-[34px]/none font-extrabold tracking-[-0.04em] text-foreground">
-              {toPercentage(result.score, 1)}
+              {shownScore}
               <span className="ml-0.5 text-[21px] font-normal tracking-normal text-muted-foreground">%</span>
             </p>
             <p className="mt-1.5 text-xs text-muted-foreground">model score</p>
@@ -64,7 +66,8 @@ export function Results({ result }: ResultsSectionProperties) {
             The model decides "same author" when its score is over 50%.
           </p>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Model: {result.model.name}. On the {result.model.test_pairs.toLocaleString('en-US')} text pairs of the test set
+            Model: {result.model.name}. On the {result.model.test_pairs.toLocaleString('en-US')} text pairs of the PAN 2021
+            fan-fiction test set
             it reached an F1 score of {toPercentage(result.model.test_f1, 2)}% and an accuracy
             of {toPercentage(result.model.test_accuracy, 2)}%, so the decision can be wrong.
           </p>

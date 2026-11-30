@@ -93,18 +93,9 @@ export async function predictAuthorship(
 
     // Network or other errors
     throw new ApiError(
-      'Failed to connect to the API. Please ensure the backend is running.',
+      'The server could not be reached. Please try again in a moment.',
       undefined,
       error
     );
-  }
-}
-
-export async function checkHealth(): Promise<boolean> {
-  try {
-    const response = await fetch(`${API_BASE_URL}/health`);
-    return response.ok;
-  } catch {
-    return false;
   }
 }
