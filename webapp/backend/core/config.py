@@ -9,6 +9,9 @@ MODEL_INFO_PATH = MODEL_DIR / "model_info.json"
 MAX_TEXT_LENGTH = 100_000
 MIN_TEXT_LENGTH = 20_000
 
+# Two texts of the maximum length take at most about 1.2 MB as JSON
+MAX_BODY_BYTES = 2_000_000
+
 # Distinct vocabulary words; every 20 000-character English sample measured had 312+
 MIN_KNOWN_WORDS = 200
 # Python's html.parser slows down quadratically with the number of unclosed tags

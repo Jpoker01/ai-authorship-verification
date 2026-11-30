@@ -19,6 +19,14 @@ MOCKED_PREDICTION = {
 }
 
 
+def make_body(size: int) -> str:
+    """Return a JSON request body of exactly size bytes."""
+    start = '{"text1": "'
+    end = '", "text2": "b"}'
+    filler = "a" * (size - len(start) - len(end))
+    return start + filler + end
+
+
 def test_predict_success(client: TestClient, mock_predict, sample_texts):
     """Test prediction success with mocked output of the ml.predict function"""
     mock_predict.return_value = MOCKED_PREDICTION
@@ -292,3 +300,37 @@ def test_predict_lone_surrogate_returns_422(client, mock_predict):
 
     assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
     mock_predict.assert_not_called()
+
+
+def test_predict_body_one_byte_over_the_size_limit_returns_413(client, mock_predict):
+    """A body of 2 000 001 bytes is refused with 413."""
+    body = make_body(2_000_001)
+    headers = {"Content-Type": "application/json"}
+
+    response = client.post("/predict/", content=body, headers=headers)
+
+    assert response.status_code == status.HTTP_413_CONTENT_TOO_LARGE
+    mock_predict.assert_not_called()
+
+
+def test_predict_body_at_the_size_limit_reaches_the_validation(client, mock_predict):
+    """A body of exactly 2 000 000 bytes passes the size check and is refused for its text length."""
+    body = make_body(2_000_000)
+    headers = {"Content-Type": "application/json"}
+
+    response = client.post("/predict/", content=body, headers=headers)
+
+    assert response.status_code == status.HTTP_422_UNPROCESSABLE_CONTENT
+    mock_predict.assert_not_called()
+
+
+def test_predict_largest_valid_request_is_under_the_size_limit(client, mock_predict):
+    """Two texts of 100 000 characters that JSON writes with 6 bytes each are accepted."""
+    mock_predict.return_value = MOCKED_PREDICTION
+    # a control character is written as \u0001 in JSON, the longest form of one character
+    text = "\u0001" * 100_000
+
+    response = client.post("/predict/", json={"text1": text, "text2": text})
+
+    assert response.status_code == status.HTTP_200_OK
+    mock_predict.assert_called_once_with(text, text)
