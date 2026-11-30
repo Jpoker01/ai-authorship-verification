@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 from fastapi import status
 from fastapi.testclient import TestClient
+
 from routers.predict import UNSUPPORTED_TEXT_DETAIL
 
 GOLDEN_PAIRS_PATH = Path(__file__).parent / "data" / "golden_pairs.json"

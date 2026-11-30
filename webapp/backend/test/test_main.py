@@ -1,6 +1,7 @@
-from core import config
 from fastapi import status
 from fastapi.testclient import TestClient
+
+from core import config
 
 
 def test_root_endpoint(client: TestClient):
