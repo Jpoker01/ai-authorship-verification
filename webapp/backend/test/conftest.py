@@ -31,7 +31,7 @@ def mock_predict():
 @pytest.fixture
 def sample_text():
     filepath = Path(__file__).parent / "data" / "five_samples.json"
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         data = json.load(f)
 
     sample = random.choice(data)
@@ -45,7 +45,7 @@ def sample_text():
 @pytest.fixture
 def sample_texts():
     filepath = Path(__file__).parent / "data" / "five_samples.json"
-    with open(filepath, "r", encoding="utf-8") as f:
+    with open(filepath, encoding="utf-8") as f:
         data = json.load(f)
 
     sample = random.choice(data)

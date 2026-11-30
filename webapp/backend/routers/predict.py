@@ -12,7 +12,7 @@ UNSUPPORTED_TEXT_DETAIL = (
 
 
 @router.post("/", response_model=PredictionResponse)
-async def predict_authorship(request: PredictionRequest):
+def predict_authorship(request: PredictionRequest):
     """
     Predict whether two texts are written by the same author.
 
