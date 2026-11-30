@@ -112,6 +112,21 @@
   transform: scaleX(1);
   transform-origin: left center;
 }
+/* The line under the open About tab draws in from the left and leaves to the right, as the menu underline does. */
+.about-tab-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform var(--motion-interaction) var(--ease-interaction);
+}
+[aria-selected="true"] > .about-tab-bar {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
 /* three links and the mark have to fit a 320px phone, wider screens get more room */
 @media (min-width: 640px) {
   .portfolio-nav-link { padding-inline: 14px; }
@@ -155,6 +170,6 @@ a:focus-visible, button:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .fog-haze-a, .animate-fade-up { animation: none; }
-  *, *::before, *::after { transition-duration: 0s !important; }
+  .fog-haze-a, .animate-fade-up, .animate-unroll { animation: none; }
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; }
 }

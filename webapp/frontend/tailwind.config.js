@@ -34,9 +34,14 @@ export default {
           '0%': { opacity: '0', transform: 'translateY(32px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
         },
+        unroll: {
+          '0%': { gridTemplateRows: '0fr' },
+          '100%': { gridTemplateRows: '1fr' },
+        },
       },
       animation: {
         'fade-up': 'fadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both',
+        'unroll': 'unroll 1.6s cubic-bezier(0.4, 0, 0.2, 1) both',
       },
     },
   },

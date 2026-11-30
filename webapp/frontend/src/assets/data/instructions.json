@@ -1,11 +1,13 @@
 [
   {
     "title": "What is authorship verification?",
+    "short": "What it is",
     "lead": "Authorship verification is the task of deciding whether two texts were written by the same author.",
     "text": "This tool uses a machine learning model that compares which words the two texts use and how often, and returns a model score from 0 to 100% (the classifier's output for the same-author class, not a calibrated probability)."
   },
   {
     "title": "How to use this tool",
+    "short": "How to use",
     "ordered": true,
     "items": [
       {
@@ -24,6 +26,7 @@
   },
   {
     "title": "Limitations",
+    "short": "Limits",
     "items": [
       {
         "key": "Language",
