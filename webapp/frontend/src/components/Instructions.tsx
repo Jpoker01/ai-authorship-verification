@@ -1,9 +1,36 @@
 import { useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 
-interface Instruction {
+interface InstructionItem {
+  key: string;
+  text: string;
+}
+
+//a tab holds a lead sentence, a text, a list of items, or any mix of them
+export interface Instruction {
   title: string;
-  content: string;
+  lead?: string;
+  text?: string;
+  ordered?: boolean;
+  items?: InstructionItem[];
+}
+
+interface InstructionListProperties {
+  ordered: boolean;
+  items: InstructionItem[];
+}
+
+//every item starts with its key in dark, the steps are numbered and the other lists have bullets
+function InstructionList({ ordered, items }: InstructionListProperties) {
+  const rows = items.map((item) => (
+    <li key={item.key} className="pl-1">
+      <b className="font-semibold text-foreground">{item.key}.</b> {item.text}
+    </li>
+  ));
+  if (ordered) {
+    return <ol className="list-decimal space-y-2 pl-[22px]">{rows}</ol>;
+  }
+  return <ul className="list-disc space-y-2 pl-[22px]">{rows}</ul>;
 }
 
 interface InstructionsProperties {
@@ -70,17 +97,19 @@ export function Instructions({ instructions }: InstructionsProperties) {
       {/*all texts lie in one grid cell, so the section keeps the height of the longest and nothing jumps on a switch*/}
       <div className="grid pt-7">
         {instructions.map((instruction, index) => (
-          <p
+          <div
             key={index}
             role="tabpanel"
             id={`instruction-panel-${index}`}
             aria-labelledby={`instruction-tab-${index}`}
-            className={`col-start-1 row-start-1 max-w-3xl whitespace-pre-wrap leading-relaxed text-muted-foreground ${
+            className={`col-start-1 row-start-1 max-w-3xl leading-relaxed text-muted-foreground ${
               index === activeIndex ? '' : 'invisible'
             }`}
           >
-            {instruction.content}
-          </p>
+            {instruction.lead != null && <p className="text-xl leading-normal text-foreground">{instruction.lead}</p>}
+            {instruction.text != null && <p className="mt-3">{instruction.text}</p>}
+            {instruction.items != null && <InstructionList ordered={instruction.ordered === true} items={instruction.items} />}
+          </div>
         ))}
       </div>
     </section>
