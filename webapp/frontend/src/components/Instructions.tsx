@@ -65,8 +65,9 @@ export function Instructions({ instructions }: InstructionsProperties) {
   }
 
   return (
-    <section id="instructions-section" className="mt-[var(--space-section-tight)] scroll-mt-16 py-[var(--space-section)]">
-      <div className="mb-10 border-b border-border pb-5">
+    <section id="instructions-section" className="scroll-mt-16 pb-[var(--space-section)] pt-[var(--space-section-tight)]">
+      {/*the line under the tabs is the only rule of the section*/}
+      <div className="mb-6">
         <h2 className="font-display text-3xl font-black tracking-[-0.03em] text-foreground">About</h2>
       </div>
       <div role="tablist" aria-label="About" className="flex gap-x-7 border-b border-border lg:gap-x-9">
@@ -84,7 +85,7 @@ export function Instructions({ instructions }: InstructionsProperties) {
             }}
             onClick={() => setActiveIndex(index)}
             onKeyDown={handleKeyDown}
-            className={`portfolio-control relative pb-3 text-left text-base font-medium transition-colors lg:text-lg ${
+            className={`portfolio-control about-tab relative pb-3 text-left text-base font-medium transition-colors lg:text-lg ${
               index === activeIndex ? 'text-foreground' : 'text-muted-foreground hover:text-foreground'
             }`}
           >
