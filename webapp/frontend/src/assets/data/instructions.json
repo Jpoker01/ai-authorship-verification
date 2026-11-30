@@ -1,14 +1,46 @@
 [
   {
     "title": "What is authorship verification?",
-    "content": "Authorship verification is the task of deciding whether two texts were written by the same author. This tool uses a machine learning model that compares which words the two texts use and how often, and returns a model score from 0 to 100% (the classifier's output for the same-author class, not a calibrated probability)."
+    "lead": "Authorship verification is the task of deciding whether two texts were written by the same author.",
+    "text": "This tool uses a machine learning model that compares which words the two texts use and how often, and returns a model score from 0 to 100% (the classifier's output for the same-author class, not a calibrated probability)."
   },
   {
     "title": "How to use this tool",
-    "content": "1. Paste the two texts into the fields above, or load them from .txt, .docx or .pdf files. Several files loaded into one field are added up.\n2. Click 'Verify Authorship'.\nThe tool shows the decision of the model and its score. The model decides 'same author' when the score is over 50%."
+    "ordered": true,
+    "items": [
+      {
+        "key": "Paste or load the texts",
+        "text": "Paste the two texts into the fields above, or load them from .txt, .docx or .pdf files. Several files loaded into one field are added up."
+      },
+      {
+        "key": "Click Verify Authorship",
+        "text": "The model compares the two texts."
+      },
+      {
+        "key": "Read the result",
+        "text": "The tool shows the decision of the model and its score. The model decides 'same author' when the score is over 50%."
+      }
+    ]
   },
   {
     "title": "Limitations",
-    "content": "• Texts must be in English\n• Minimum length {min} characters per text\n• Maximum length {max} characters per text\n• A PDF gives only its text layer, so a scanned PDF cannot be read\n• The model was trained on English fan fiction, so texts of other genres can get a high score even when the authors differ"
+    "items": [
+      {
+        "key": "Language",
+        "text": "English."
+      },
+      {
+        "key": "Length",
+        "text": "{min} - {max} characters per text."
+      },
+      {
+        "key": "PDF files",
+        "text": "Only the text layer is read, so a scanned PDF cannot be loaded."
+      },
+      {
+        "key": "Model",
+        "text": "Trained on English fan fiction, so texts of other genres can get a high score even when the authors differ."
+      }
+    ]
   }
 ]

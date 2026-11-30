@@ -1,6 +1,7 @@
 import {useEffect, useState} from 'react';
 import { AppHeader } from './components/AppHeader';
 import { Instructions } from './components/Instructions';
+import type { Instruction } from './components/Instructions';
 import { TextVerification } from './components/TextVerification.tsx';
 import { Results } from './components/Results';
 import { Error } from './components/Error';
@@ -13,12 +14,25 @@ import { MIN_CHAR_COUNT, MAX_CHAR_COUNT } from './services/config';
 
 import instructionTemplates from './assets/data/instructions.json';
 
-//fill the length limits into the texts, so they always match the enforced limits
-const instructions = instructionTemplates.map(function (instruction) {
-  const content = instruction.content
+//fill the length limits into a text, so it always matches the enforced limits
+function fillLimits(text: string): string {
+  return text
     .replace('{min}', MIN_CHAR_COUNT.toLocaleString('en-US'))
     .replace('{max}', MAX_CHAR_COUNT.toLocaleString('en-US'));
-  return { title: instruction.title, content: content };
+}
+
+const templates: Instruction[] = instructionTemplates;
+const instructions = templates.map(function (template) {
+  const instruction: Instruction = { title: template.title, lead: template.lead, ordered: template.ordered };
+  if (template.text != null) {
+    instruction.text = fillLimits(template.text);
+  }
+  if (template.items != null) {
+    instruction.items = template.items.map(function (item) {
+      return { key: item.key, text: fillLimits(item.text) };
+    });
+  }
+  return instruction;
 });
 
 function App() {
