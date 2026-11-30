@@ -106,7 +106,7 @@ export function Instructions({ instructions }: InstructionsProperties) {
               index === activeIndex ? '' : 'invisible'
             }`}
           >
-            {instruction.lead != null && <p className="text-xl leading-normal text-foreground">{instruction.lead}</p>}
+            {instruction.lead != null && <p>{instruction.lead}</p>}
             {instruction.text != null && <p className="mt-3">{instruction.text}</p>}
             {instruction.items != null && <InstructionList ordered={instruction.ordered === true} items={instruction.items} />}
           </div>
