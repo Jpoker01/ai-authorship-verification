@@ -34,3 +34,6 @@ constraint-dependencies = [
     "threadpoolctl==3.8.0",
     "typing-extensions==4.16.0",
 ]
+[tool.ruff]
+# without this section ruff takes the folder it is started from as the project root
+target-version = "py311"

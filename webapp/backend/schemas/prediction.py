@@ -1,5 +1,6 @@
-from core import config
 from pydantic import BaseModel, Field
+
+from core import config
 
 
 class PredictionRequest(BaseModel):

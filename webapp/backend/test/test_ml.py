@@ -3,12 +3,13 @@ from unittest.mock import patch
 import joblib
 import numpy as np
 import pytest
+from fastapi.testclient import TestClient
+from sklearn.exceptions import InconsistentVersionWarning
+
 from core import ml
 from core.config import MAX_LESS_THAN_SIGNS, MAX_OPENING_BRACKETS, MIN_KNOWN_WORDS
-from fastapi.testclient import TestClient
 from main import app
 from schemas.prediction import ModelDescription
-from sklearn.exceptions import InconsistentVersionWarning
 
 OTHER_SKLEARN_VERSION = "0.0.0"
 CLEAN_TEXT_CASES = [

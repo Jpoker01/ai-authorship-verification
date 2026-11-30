@@ -1,5 +1,6 @@
-from core import config, ml
 from fastapi import APIRouter, HTTPException, status
+
+from core import config, ml
 from schemas.prediction import PredictionRequest, PredictionResponse
 
 router = APIRouter(prefix="/predict", tags=["prediction"])

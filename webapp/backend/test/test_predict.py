@@ -1,8 +1,9 @@
 import pytest
-from core import ml
-from core.config import MIN_TEXT_LENGTH
 from fastapi import status
 from fastapi.testclient import TestClient
+
+from core import ml
+from core.config import MIN_TEXT_LENGTH
 from main import app
 from routers.predict import UNSUPPORTED_TEXT_DETAIL
 

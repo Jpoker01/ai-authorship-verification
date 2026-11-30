@@ -1,4 +1,4 @@
-# Tests of the web app backend, kept apart from ci.yml so the experiment checks stay untouched
+# Checks of the web app, kept apart from ci.yml so the experiment checks stay untouched
 name: Web app
 
 on:
@@ -6,11 +6,13 @@ on:
     branches: [v2]
     paths:
       - "webapp/backend/**"
+      - "webapp/frontend/**"
       - ".github/workflows/webapp.yml"
   pull_request:
     branches: [main]
     paths:
       - "webapp/backend/**"
+      - "webapp/frontend/**"
       - ".github/workflows/webapp.yml"
 
 permissions:
@@ -37,3 +39,21 @@ jobs:
       - run: uv lock --check
       - run: uv sync --frozen           # Python 3.11.13 from .python-version
       - run: uv run --frozen pytest
+      - run: uv run --frozen ruff check
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: webapp/frontend
+    steps:
+      - uses: actions/checkout@v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7.1.0
+        with:
+          node-version-file: webapp/frontend/.node-version
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build              # runs the type check first
