@@ -5,14 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run typecheck && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "test": "vitest run"
   },
   "dependencies": {
-    "framer-motion": "^12.27.0",
     "lucide-react": "^0.562.0",
     "mammoth": "1.13.0",
     "react": "^18.3.1",

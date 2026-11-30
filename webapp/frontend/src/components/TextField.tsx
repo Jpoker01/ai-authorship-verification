@@ -149,6 +149,8 @@ export function TextField({ id, label, side, placeholder, value, onChange }: Tex
           type="button"
           onClick={() => fileInput.current?.click()}
           disabled={isLoading}
+          //the visible words are the same in both fields, the label tells the two buttons apart
+          aria-label={`${label}: drop a file here or choose one`}
           className="portfolio-control mt-4 flex h-[68px] w-full items-center justify-center gap-2.5 rounded-[14px] border-[1.5px] border-dashed border-subtle-foreground text-sm text-muted-foreground transition-colors hover:border-foreground disabled:opacity-30"
         >
           <Upload className="h-5 w-5 shrink-0" />

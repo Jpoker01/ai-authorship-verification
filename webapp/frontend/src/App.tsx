@@ -31,7 +31,11 @@ function App() {
     useEffect(() => {
       if (result !== null) {
         const el = document.getElementById("results-section");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        //the focus follows the result, the Verify button loses it while it is disabled
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+          el.focus({ preventScroll: true });
+        }
       }
     }, [result]);
 
