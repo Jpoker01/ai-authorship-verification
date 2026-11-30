@@ -154,7 +154,8 @@
 .portfolio-field {
   transition: box-shadow var(--motion-interaction) var(--ease-interaction);
 }
-/* the field with the cursor lifts off the page, over the edge of its neighbour */
+/* a field lifts off the page, over the edge of its neighbour, when the pointer is on it or it has the cursor */
+.portfolio-field:hover,
 .portfolio-field:focus-within {
   z-index: 1;
   box-shadow: 0 14px 34px rgb(0 0 0 / 0.12);

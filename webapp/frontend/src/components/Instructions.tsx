@@ -65,7 +65,7 @@ export function Instructions({ instructions }: InstructionsProperties) {
   }
 
   return (
-    <section id="instructions-section" className="scroll-mt-16 pb-[var(--space-section)] pt-[var(--space-section-tight)]">
+    <section id="instructions-section" className="scroll-mt-16 pb-[var(--space-section)] pt-[calc(var(--space-section-tight)_+_16px)]">
       {/*the line under the tabs is the only rule of the section*/}
       <div className="mb-6">
         <h2 className="font-display text-3xl font-black tracking-[-0.03em] text-foreground">About</h2>
