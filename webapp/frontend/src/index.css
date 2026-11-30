@@ -112,7 +112,7 @@
   transform: scaleX(1);
   transform-origin: left center;
 }
-/* The line under the open About tab draws in from the left and leaves to the right, as the menu underline does. */
+/* The line under an About tab draws in from the left on hover or when the tab opens, and leaves to the right, as the menu underline does. */
 .about-tab-bar {
   position: absolute;
   left: 0;
@@ -123,6 +123,8 @@
   transform-origin: right center;
   transition: transform var(--motion-interaction) var(--ease-interaction);
 }
+.about-tab:hover > .about-tab-bar,
+.about-tab:focus-visible > .about-tab-bar,
 [aria-selected="true"] > .about-tab-bar {
   transform: scaleX(1);
   transform-origin: left center;
