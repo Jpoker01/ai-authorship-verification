@@ -1,0 +1,10 @@
+family,model,representation,combination,classifier,accuracy,precision,recall,f1,n_runs,run_name
+transformer,ModernBERT-large,none,none,classification_head,95.9897994899745,97.75700934579439,94.14,95.9144167091187,1,JP_ModernBERT-large_classification_head_v2
+transformer,longformer-base-4096,none,none,classification_head,92.71463573178659,92.83064273538554,92.58,92.70515195513944,1,JP_longformer-base-4096_classification_head_v2
+transformer,bigbird-roberta-base,none,none,classification_head,91.9645982299115,95.06066788360357,88.53,91.6791798270595,1,JP_bigbird-roberta-base_classification_head_v2
+transformer,bigbird-roberta-base,mean_pooling_embedding,none,cosine_similarity,73.36866843342167,69.78161503301168,82.44,75.58448702668012,1,JP_bigbird-roberta-base_mean_pooling_embedding_v2
+transformer,longformer-base-4096,cls_embedding,none,cosine_similarity,74.27371368568429,72.06216486412796,79.29,75.50349950007143,1,JP_longformer-base-4096_cls_embedding_v2
+transformer,longformer-base-4096,mean_pooling_embedding,none,cosine_similarity,73.21366068303415,69.60891967226962,82.41000000000001,75.47048857548424,1,JP_longformer-base-4096_mean_pooling_embedding_v2
+transformer,ModernBERT-large,mean_pooling_embedding,none,cosine_similarity,66.83334166708336,61.974535884486805,87.13,72.43027557255081,1,JP_ModernBERT-large_mean_pooling_embedding_v2
+transformer,bigbird-roberta-base,cls_embedding,none,cosine_similarity,59.03795189759487,55.52769964534671,90.81,68.91553464369736,1,JP_bigbird-roberta-base_cls_embedding_v2
+transformer,ModernBERT-large,cls_embedding,none,cosine_similarity,50.00250012500626,50.00250087530635,99.97,66.66222118494315,1,JP_ModernBERT-large_cls_embedding_v2

@@ -1,0 +1,4 @@
+family,model,representation,combination,classifier,accuracy,precision,recall,f1,n_runs,run_name
+llm,gemma-3-4b-it,none,none,prompt,49.922496124806244,49.96204645513891,98.72999999999999,66.3485769967407,1,JP_gemma-3-4b-it_prompt_v2
+llm,granite-4.0-h-small-FP8,none,none,prompt,54.06020301015051,52.764701411902955,77.535,62.795360836753616,2,JP_granite-4.0-h-small-FP8_prompt_r2_v2+JP_granite-4.0-h-small-FP8_prompt_v2
+llm,Qwen3-4B-Instruct-2507,none,none,prompt,52.84264213210661,86.05830164765526,6.79,12.586894058763557,1,JP_Qwen3-4B-Instruct-2507_prompt_v2

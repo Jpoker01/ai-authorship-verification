@@ -1,0 +1,6 @@
+family,model,representation,combination,classifier,accuracy,precision,recall,f1,n_runs,run_name
+graph,none,isg,elementwise_product,logistic_regression,86.27431371568578,86.53439419881155,85.92,86.22610266445882,1,JP_graph_isg_element-wise_logistic_regression_v2
+graph,none,isg,elementwise_product,linear_svc,84.7742387119356,86.40980002094022,82.53,84.42534908700323,1,JP_graph_isg_element-wise_linear_svc_v2
+graph,none,isg,absolute_difference,xgboost,83.72418620931047,84.20038535645472,83.03,83.61109712501887,1,JP_graph_isg_absolute_difference_xgboost_v2
+graph,none,isg,elementwise_product,xgboost,82.30411520576028,82.45102963335007,82.08,82.26509646705085,1,JP_graph_isg_element-wise_xgboost_v2
+graph,none,isg,absolute_difference,logistic_regression,81.46407320366018,86.8399484837841,74.17,80.00647214281862,1,JP_graph_isg_absolute_difference_logistic_regression_v2

@@ -1,0 +1,9 @@
+run_name,quantity,run_1,run_2,mean,abs_delta
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,accuracy,54.01270063503175,54.10770538526927,54.06020301015051,0.09500475023752131
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,precision,52.72776683198587,52.80163599182004,52.764701411902955,0.07386915983417452
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,recall,77.61,77.46,77.535,0.15000000000000568
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,f1,62.793802338282276,62.79691933522496,62.795360836753616,0.003116996942686967
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,n_unanswered,188.0,192.0,190.0,4.0
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,n_cut_by_context,0.0,0.0,0.0,0.0
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,n_cut_by_budget,181.0,185.0,183.0,4.0
+JP_granite-4.0-h-small-FP8_prompt_v2+JP_granite-4.0-h-small-FP8_prompt_r2_v2,same_prediction,,,79.53397669883493,
