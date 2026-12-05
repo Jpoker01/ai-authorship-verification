@@ -5,7 +5,7 @@ is checked right before the apply. Run it from a launch checkout inside the home
 Job mounts that home and runs the checkout the generator ran from.
 
 Usage (in the launch checkout, experiments folder):
-    .venv/bin/python k8s/make_isg_extraction_job.py --home-claim <pvc> --launch-tag <tag> outputs/k8s/isg-launch
+    .venv/bin/python k8s/make_isg_extraction_job.py --home-claim <pvc> outputs/k8s/isg-launch
     .venv/bin/python k8s/make_isg_extraction_job.py --home-claim <pvc> --smoke g1 outputs/k8s/isg-smoke-g1
     .venv/bin/python k8s/make_isg_extraction_job.py ... --memory isg-extraction=96Gi outputs/k8s/isg-retry-1
 
@@ -65,15 +65,10 @@ def build_runs(smoke_tag: str) -> list[Run]:
 def main() -> None:
     """Write the manifest of the launch or of a smoke round from the command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument(
-        "--launch-tag",
-        help="the tag of the launch checkout, e.g. v2-launch-4-isg-extraction",
-    )
-    mode.add_argument(
+    parser.add_argument(
         "--smoke",
         choices=["g1", "g2"],
-        help="a smoke round; the commit is added to RUN_TAG",
+        help="a smoke round (the commit is added to RUN_TAG); without it, the full runs",
     )
     parser.add_argument(
         "--home-claim",
@@ -102,14 +97,10 @@ def main() -> None:
     smoke_tag = ""
     if args.smoke:
         smoke_tag = f"{args.smoke}-{current_commit()}"
-    launch_tag = ""
-    if args.launch_tag:
-        launch_tag = args.launch_tag
     runs = build_runs(smoke_tag)
     check_runs(runs)
     apply_memory_overrides(runs, args.memory)
     shared_fields = {
-        "{{LAUNCH_TAG}}": launch_tag,
         "{{HOME_CLAIM}}": args.home_claim,
         "{{REPO}}": pod_repo_path(),
     }
