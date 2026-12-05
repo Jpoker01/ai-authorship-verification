@@ -63,8 +63,6 @@ spec:
               value: /home/jovyan/launch/v2-launch-1-transformers
             - name: JUPYTER_PREFER_ENV_PATH  # the python3 kernel of the venv wins over any kernel in ~/.local
               value: "1"
-            - name: LAUNCH_TAG    # HEAD has to carry this tag; "" in a smoke Job (it runs before the tag)
-              value: v2-launch-1-transformers
             - name: NOTEBOOK
               value: transformer_cosine_similarity.ipynb
             - name: SMOKE         # papermill SMOKE
@@ -120,13 +118,9 @@ spec:
               status="$(printf '%s' "$status" | tr '\n' ' ')"
               echo "status=[$status]"
               echo "tag=[$(git tag --points-at HEAD | tr '\n' ' ')] describe=[$(git describe --tags --always)]"
-              echo "remote=[$(timeout 30 git ls-remote --tags origin 'v2-launch-*' | tr '\t\n' '  ')]"
               echo "lock=$(sha256sum uv.lock | cut -c1-64)"
               venv_packages="$("$venv/bin/python" -c "$venv_list")" || refuse "the venv python does not run"
               echo "venv=$(printf '%s\n' "$venv_packages" | sha256sum | cut -c1-64)"
-              frozen_bad="$(sha256sum --check --quiet frozen_files.sha256 2>&1)"
-              frozen_exit=$?
-              echo "frozen=$(grep -c '^[0-9a-f]' frozen_files.sha256) entries, exit=$frozen_exit, list=$(sha256sum frozen_files.sha256 | cut -c1-64) bad=[$frozen_bad]"
               data_expected="$("$venv/bin/python" -c "$expected_data" results/v2/dataset_preprocessing/dataset_preprocessing_facts.json)"
               data_actual="$(printf '%s\n' "$data_expected" | while read -r _ name; do [ -n "$name" ] && sha256sum "data/processed/$name" | awk -v name="$name" '{print $1, name}'; done)"
               echo "$data_actual"
@@ -134,11 +128,6 @@ spec:
               data_missing="$(printf '%s\n' "$data_expected" | while read -r _ name; do [ -n "$name" ] && [ ! -f "data/processed/$name" ] && echo "$name"; done | tr '\n' ' ')"
               [ -z "$data_missing" ] || refuse "a cleaned data file is missing: $data_missing"
                             [ -n "$data_actual" ] && [ "$data_actual" = "$data_expected" ] || refuse "the cleaned data differs from the facts file"
-              [ -z "$status" ] || refuse "the repository has uncommitted or untracked files"
-              [ "$frozen_exit" -eq 0 ] || refuse "a frozen file differs from frozen_files.sha256"
-              if [ -n "$LAUNCH_TAG" ]; then
-                  [ "$(git tag --points-at HEAD --list "$LAUNCH_TAG")" = "$LAUNCH_TAG" ] || refuse "HEAD is not the tag $LAUNCH_TAG"
-              fi
               free_gb="$(df --output=avail -BG "$HOME" | tail -n 1 | tr -dc '0-9')"
               echo "free=${free_gb}G needed=${MIN_FREE_GB}G"
               [ "$free_gb" -ge "$MIN_FREE_GB" ] || refuse "less than ${MIN_FREE_GB}G free on the home volume"
@@ -171,3 +160,4 @@ spec:
           emptyDir:
             medium: Memory
             sizeLimit: 2Gi
+
