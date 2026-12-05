@@ -1,0 +1,6 @@
+family,model,representation,combination,classifier,accuracy,precision,recall,f1,n_runs,run_name
+transformer,ModernBERT-large,none,none,classification_head,95.9897994899745,97.75700934579439,94.14,95.9144167091187,1,JP_ModernBERT-large_classification_head_v2
+transformer,longformer-base-4096,none,none,classification_head,92.71463573178659,92.83064273538554,92.58,92.70515195513944,1,JP_longformer-base-4096_classification_head_v2
+transformer,bigbird-roberta-base,none,none,classification_head,91.9645982299115,95.06066788360357,88.53,91.6791798270595,1,JP_bigbird-roberta-base_classification_head_v2
+traditional,none,tfidf,absolute_difference,logistic_regression,90.68453422671134,92.885000527037,88.12,90.43978036639813,1,JP_traditional_word_TF-IDF_absolute_difference_logistic_regression_v2
+traditional,none,tfidf,absolute_difference,linear_svc,90.08450422521126,93.68937329700272,85.96000000000001,89.65840938722295,1,JP_traditional_word_TF-IDF_absolute_difference_linear_svc_v2
