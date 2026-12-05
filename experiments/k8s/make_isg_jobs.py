@@ -7,7 +7,7 @@ a launch checkout inside the home of the hub server; the Jobs mount that home an
 generator ran from.
 
 Usage (in the launch checkout, experiments folder):
-    .venv/bin/python k8s/make_isg_jobs.py --home-claim <pvc> --launch-tag <tag> outputs/k8s/isg-runs
+    .venv/bin/python k8s/make_isg_jobs.py --home-claim <pvc> outputs/k8s/isg-runs
     .venv/bin/python k8s/make_isg_jobs.py --home-claim <pvc> --smoke g1 outputs/k8s/isg-runs-smoke-g1
     .venv/bin/python k8s/make_isg_jobs.py ... --memory isg-absdiff-lsvc=64Gi outputs/k8s/isg-retry-1
 
@@ -152,15 +152,10 @@ def relabel(template: str) -> str:
 def main() -> None:
     """Write the manifests of the launch or of a smoke round from the command line."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    mode = parser.add_mutually_exclusive_group(required=True)
-    mode.add_argument(
-        "--launch-tag",
-        help="the tag of the launch checkout, e.g. v2-launch-5-graph",
-    )
-    mode.add_argument(
+    parser.add_argument(
         "--smoke",
         choices=["g1", "g2"],
-        help="a smoke round; the commit is added to RUN_TAG",
+        help="a smoke round (the commit is added to RUN_TAG); without it, the full runs",
     )
     parser.add_argument(
         "--home-claim",
@@ -189,15 +184,11 @@ def main() -> None:
     smoke_tag = ""
     if args.smoke:
         smoke_tag = f"{args.smoke}-{current_commit()}"
-    launch_tag = ""
-    if args.launch_tag:
-        launch_tag = args.launch_tag
     check_vectors(smoke_tag)
     runs = build_runs(smoke_tag)
     check_runs(runs)
     apply_memory_overrides(runs, args.memory)
     shared_fields = {
-        "{{LAUNCH_TAG}}": launch_tag,
         "{{HOME_CLAIM}}": args.home_claim,
         "{{REPO}}": pod_repo_path(),
     }
