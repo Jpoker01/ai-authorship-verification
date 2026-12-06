@@ -5,7 +5,7 @@ Four families of methods decide whether two English texts were written by the sa
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) ([repository](https://github.com/Jpoker01/avcore)).
+The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) (GitHub repository is available at: https://github.com/Jpoker01/avcore).
 
 ## Results
 
@@ -14,10 +14,10 @@ The five best runs across all families on the PAN 2021 test set (19 999 pairs):
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
 | **ModernBERT-large, classification head** | **95.99%** | **97.76%** | **94.14%** | **95.91%** |
-| Longformer, classification head | 92.71% | 92.83% | 92.58% | 92.71% |
-| BigBird, classification head | 91.96% | 95.06% | 88.53% | 91.68% |
-| TF-IDF, absolute difference, logistic regression | 90.68% | 92.89% | 88.12% | 90.44% |
-| TF-IDF, absolute difference, LinearSVC | 90.08% | 93.69% | 85.96% | 89.66% |
+| Longformer, classification head | 92.71% | 92.83% | 92.58% | **92.71%** |
+| BigBird, classification head | 91.96% | 95.06% | 88.53% | **91.68%** |
+| TF-IDF, absolute difference, logistic regression | 90.68% | 92.89% | 88.12% | **90.44%** |
+| TF-IDF, absolute difference, LinearSVC | 90.08% | 93.69% | 85.96% | **89.66%** |
 
 The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv` there (26 traditional, 13 graph, 9 transformer and 4 LLM).
 
