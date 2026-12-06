@@ -1,0 +1,16 @@
+{
+  "best_trial_validation_f1": 78.54,
+  "n_trials_complete": 30.0,
+  "n_trials_pruned": 0.0,
+  "n_trials_failed": 0.0,
+  "n_trials_crashed": 0.0,
+  "training_seconds_tuning": 1419.367011242197,
+  "training_seconds_final": 75.96183381095761,
+  "scoring_seconds_test": 0.3,
+  "final_n_features": 100000.0,
+  "n_jobs": 1.0,
+  "test_accuracy": 77.62,
+  "test_precision": 79.22,
+  "test_recall": 74.9,
+  "test_f1": 77.0
+}

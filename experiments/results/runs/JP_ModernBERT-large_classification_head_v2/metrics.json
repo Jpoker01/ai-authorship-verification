@@ -1,0 +1,20 @@
+{
+  "threshold": 0.698,
+  "best_trial_threshold": 0.509,
+  "test_accuracy": 95.99,
+  "test_precision": 97.76,
+  "test_recall": 94.14,
+  "test_f1": 95.91,
+  "best_trial_validation_f1": 93.04,
+  "n_trials_complete": 30.0,
+  "n_trials_pruned": 0.0,
+  "n_trials_failed": 0.0,
+  "n_trials_crashed": 0.0,
+  "training_seconds_tuning": 558784.9320248998,
+  "training_seconds_final": 234680.53340833727,
+  "scoring_seconds_validation": 325.5,
+  "scoring_seconds_test": 3317.9,
+  "max_memory_allocated_gb": 69.51,
+  "final_loss_epoch_1": 0.21633848820479856,
+  "final_loss_epoch_2": 0.07485380753280035
+}

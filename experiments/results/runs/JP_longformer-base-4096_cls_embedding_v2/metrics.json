@@ -1,0 +1,14 @@
+{
+  "threshold": 0.9977103471755981,
+  "test_accuracy": 74.27,
+  "test_precision": 72.06,
+  "test_recall": 79.29,
+  "test_f1": 75.5,
+  "n_threshold_candidates": 2439.0,
+  "n_full_attention_texts": 0.0,
+  "scoring_seconds": 3219.006189935142,
+  "max_memory_allocated_gb": 1.09,
+  "min_tokens": 417.0,
+  "max_tokens": 196610.0,
+  "n_truncated_texts": 44828.0
+}
