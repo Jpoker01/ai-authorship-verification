@@ -6,7 +6,7 @@ Four families of methods decide whether two English texts were written by the sa
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
 
 <p align="center">
-<img src="docs/assets/demo.gif" alt="Comparing two texts on verifyauthor.dev" width="100%">
+<img src="docs/assets/webapp_showcase.gif" alt="Comparing two texts on verifyauthor.dev" width="100%">
 </p>
 
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
