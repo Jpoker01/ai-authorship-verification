@@ -121,7 +121,7 @@ spec:
               echo "lock=$(sha256sum uv.lock | cut -c1-64)"
               venv_packages="$("$venv/bin/python" -c "$venv_list")" || refuse "the venv python does not run"
               echo "venv=$(printf '%s\n' "$venv_packages" | sha256sum | cut -c1-64)"
-              data_expected="$("$venv/bin/python" -c "$expected_data" results/v2/dataset_preprocessing/dataset_preprocessing_facts.json)"
+              data_expected="$("$venv/bin/python" -c "$expected_data" results/dataset_preprocessing/dataset_preprocessing_facts.json)
               data_actual="$(printf '%s\n' "$data_expected" | while read -r _ name; do [ -n "$name" ] && sha256sum "data/processed/$name" | awk -v name="$name" '{print $1, name}'; done)"
               echo "$data_actual"
               if [ -n "$data_actual" ] && [ "$data_actual" = "$data_expected" ]; then echo "data=MATCH"; else echo "data=DIFFERENT"; fi

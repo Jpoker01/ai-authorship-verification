@@ -3,7 +3,7 @@ name: Web app
 
 on:
   push:
-    branches: [v2]
+    branches: [v2, main]
     paths:
       - "webapp/backend/**"
       - "webapp/frontend/**"

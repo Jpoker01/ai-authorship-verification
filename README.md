@@ -1,4 +1,4 @@
-# Authorship verification using selected artificial intelligence methods
+# Authorship verification of text using selected artificial intelligence
 
 Experiments and web application of the diploma thesis 'Authorship verification using selected artificial intelligence methods'.
 Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
@@ -19,11 +19,11 @@ The five best runs across all families on the PAN 2021 test set:
 
 | Model | Accuracy | Precision | Recall | **F1** |
 |---|---|---|---|---|
-| **ModernBERT-large, classification head** | **95.99%** | **97.76%** | **94.14%** | **95.91%** |
-| Longformer, classification head | 92.71% | 92.83% | 92.58% | **92.71%** |
-| BigBird, classification head | 91.96% | 95.06% | 88.53% | **91.68%** |
-| TF-IDF, absolute difference, logistic regression | 90.68% | 92.89% | 88.12% | **90.44%** |
-| TF-IDF, absolute difference, LinearSVC | 90.08% | 93.69% | 85.96% | **89.66%** |
+| **ModernBERT-large, classification head** | **95.99 %** | **97.76 %** | **94.14 %** | **95.91 %** |
+| Longformer-base-4096, classification head | 92.71 % | 92.83 % | 92.58 % | **92.71 %** |
+| BigBird-RoBERTa-base, classification head | 91.96 % | 95.06 % | 88.53 % | **91.68 %** |
+| TF-IDF, absolute difference, logistic regression | 90.68 % | 92.89 % | 88.12 % | **90.44 %** |
+| TF-IDF, absolute difference, LinearSVC | 90.08 % | 93.69 % | 85.96 % | **89.66 %** |
 
 The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv` there (26 traditional, 13 graph, 9 transformer and 4 LLM).
 
@@ -54,7 +54,7 @@ The tables of each family are in `experiments/results/tables` and all 52 runs ar
 2. **Experiments** - one notebook per method, which imports the shared code from `src/avcore`.
 3. **Tuning** - Optuna tunes the hyperparameters on the validation pairs, and the final model scores the test pairs once.
 4. **Runs** - every run is a Kubernetes Job (`k8s`), and its result folder is in `results/runs`.
-5. **Results** - `tools/build_tables.py` builds the tables of the thesis from the run folders, and `tools/upload_run.py` uploads them to MLflow.
+5. **Results** - `tools/build_tables.py` builds the tables of the thesis from the run folders, and `tools/upload_run.py` uploads the run folders to MLflow.
 6. **Web application** - the backend serves the TF-IDF, absolute difference, logistic regression model (F1 90.44 %).
 
 ## Quickstart guide
@@ -72,7 +72,7 @@ cd ai-authorship-verification/experiments
 uv sync --frozen
 ```
 
-The transformer and LLM notebooks need their own dependency group. The two groups need different torch builds, so they can NOT be installed into one environment:
+The transformer and LLM notebooks need their own dependency group. The two groups need different torch builds, so they can NOT be installed into one environment - run only the command of the group you need:
 
 ```bash
 uv sync --frozen --group transformer
@@ -89,7 +89,7 @@ uv run --frozen ruff check
 uv run --frozen pytest -m "not cerit"
 ```
 
-Tests marked `cerit` need the transformer group, a GPU, the PAN data or downloaded resources and are left out by the command above.
+Tests marked `cerit` need the transformer group, a GPU, the PAN data or downloaded resources and are left out by the command above. The web application has its own tests - `uv run --frozen pytest` in `webapp/backend` and `npm test` in `webapp/frontend`.
 
 ### Data preparation
 
@@ -109,7 +109,7 @@ Then run `notebooks/dataset/dataset_preprocessing.ipynb`, which writes the clean
 
 The runs of the thesis were started as Kubernetes Jobs from the manifests in `experiments/k8s`. A notebook can also be run directly - set its parameters (representation, combination, classifier or model) in the first code cell and run all cells.
 
-Each run writes its result folder into the home directory. The upload to MLflow needs the Databricks credentials - copy `experiments/.env.example` to `experiments/.env` and fill them in.
+Each run saves its results into ~/results_v2. The upload script tools/upload_run.py reads the Databricks credentials from ~/diploma_thesis/experiments/.env, so clone the repository into ~/diploma_thesis (or change the two paths at the top of the script). Then copy experiments/.env.example to experiments/.env and fill in the credentials.
 
 ### Running the backend application
 

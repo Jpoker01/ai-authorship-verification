@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [v2]
+    branches: [v2, main]
     paths-ignore:
       - "**.md"
   pull_request:

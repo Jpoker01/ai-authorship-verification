@@ -21,7 +21,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 app = FastAPI(
     title="Authorship Verification DT - backend",
     description="API for verifying if two texts are written by the same author",
-    version="1.0.0",
+    version="2.0.0",
     lifespan=lifespan,
 )
 
