@@ -160,7 +160,7 @@ def test_the_view_renders_the_files_of_the_folder(tmp_path, monkeypatch):
     )
     monkeypatch.setattr(watch_progress.time, "time", lambda: NOW)
     console = watch_progress.Console(width=120, record=True, color_system=None)
-    console.print(watch_progress.build_view(watch_progress.SpeedTracker(), tmp_path))
+    console.print(watch_progress.build_view(watch_progress.SpeedTracker(), tmp_path, detail=True))
     text = console.export_text()
     assert "kubectl not reachable" in text and "epoch 2 / 3, step 50 / 100" in text
 
