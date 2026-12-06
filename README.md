@@ -5,7 +5,7 @@ Four families of methods decide whether two English texts were written by the sa
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) ([repository](https://github.com/Jpoker01/avcore)).
+The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) (Github repo: https://github.com/Jpoker01/avcore).
 
 ## Results
 
