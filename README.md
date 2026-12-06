@@ -4,6 +4,9 @@ Experiments and web application of the diploma thesis 'Authorship verification u
 Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
+
+https://github.com/user-attachments/assets/dcc8bc8c-cdd9-4bec-a3c7-4ff301896e93
+
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
 The shared experiment code was later generalised into the Python package: [avcore](https://pypi.org/project/avcore/)  
 GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/avcore)
