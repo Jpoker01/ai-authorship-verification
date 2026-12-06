@@ -15,7 +15,7 @@ GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/
 
 The five best runs across all families on the PAN 2021 test set:
 
-| Model | Accuracy | Precision | Recall | F1 |
+| Model | Accuracy | Precision | Recall | **F1** |
 |---|---|---|---|---|
 | **ModernBERT-large, classification head** | **95.99%** | **97.76%** | **94.14%** | **95.91%** |
 | Longformer, classification head | 92.71% | 92.83% | 92.58% | **92.71%** |
