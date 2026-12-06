@@ -10,7 +10,7 @@ GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/
 
 ## Results
 
-The five best runs across all families on the PAN 2021 test set (19 999 pairs):
+The five best runs across all families on the PAN 2021 test set:
 
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
@@ -39,6 +39,11 @@ The tables of each family are in `experiments/results/tables` and all 52 runs ar
 - **Tooling:** uv, ruff, pytest, Vitest, ESLint, GitHub Actions
 
 ## How it works
+
+<p align="center">
+
+<img src="docs/assets/experiment_pipeline.png" alt="Pipeline from the PAN data to the web app" width="100%">
+</p>
 
 1. **Data** - the raw PAN pairs are cleaned and a validation set is split off the training pairs (`notebooks/dataset`).
 2. **Experiments** - one notebook per method, which imports the shared code from `src/avcore`.
