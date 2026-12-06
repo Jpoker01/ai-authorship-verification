@@ -1,6 +1,6 @@
 # Authorship verification of text using selected artificial intelligence
 
-Experiments and web application of the diploma thesis 'Authorship verification using selected artificial intelligence methods'.
+Experiments and web application of the diploma thesis 'Authorship verification of text using selected artificial intelligence methods'.
 Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
