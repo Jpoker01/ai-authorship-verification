@@ -4,8 +4,12 @@ Experiments and web application of the diploma thesis 'Authorship verification u
 Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
+
+https://github.com/user-attachments/assets/dcc8bc8c-cdd9-4bec-a3c7-4ff301896e93
+
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) ([repository](https://github.com/Jpoker01/avcore)).
+The shared experiment code was later generalised into the Python package: [avcore](https://pypi.org/project/avcore/)  
+GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/avcore)
 
 ## Results
 
@@ -13,11 +17,11 @@ The five best runs across all families on the PAN 2021 test set:
 
 | Model | Accuracy | Precision | Recall | **F1** |
 |---|---|---|---|---|
-| **ModernBERT-large, classification head** | **95.99 %** | **97.76 %** | **94.14 %** | **95.91 %** |
-| Longformer, classification head | 92.71 % | 92.83 % | 92.58 % | **92.71 %** |
-| BigBird, classification head | 91.96 % | 95.06 % | 88.53 % | **91.68 %** |
-| TF-IDF, absolute difference, logistic regression | 90.68 % | 92.89 % | 88.12 % | **90.44 %** |
-| TF-IDF, absolute difference, LinearSVC | 90.08 % | 93.69 % | 85.96 % | **89.66 %** |
+| **ModernBERT-large, classification head** | **95.99%** | **97.76%** | **94.14%** | **95.91%** |
+| Longformer, classification head | 92.71% | 92.83% | 92.58% | **92.71%** |
+| BigBird, classification head | 91.96% | 95.06% | 88.53% | **91.68%** |
+| TF-IDF, absolute difference, logistic regression | 90.68% | 92.89% | 88.12% | **90.44%** |
+| TF-IDF, absolute difference, LinearSVC | 90.08% | 93.69% | 85.96% | **89.66%** |
 
 The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv` there (26 traditional, 13 graph, 9 transformer and 4 LLM).
 
@@ -39,10 +43,15 @@ The tables of each family are in `experiments/results/tables` and all 52 runs ar
 
 ## How it works
 
+<p align="center">
+
+<img src="docs/assets/experiment_pipeline.png" alt="Pipeline from the PAN data to the web app" width="100%">
+</p>
+
 1. **Data** - the raw PAN pairs are cleaned and a validation set is split off the training pairs (`notebooks/dataset`).
 2. **Experiments** - one notebook per method, which imports the shared code from `src/avcore`.
 3. **Tuning** - Optuna tunes the hyperparameters on the validation pairs, and the final model scores the test pairs once.
-4. **Runs** - every run is a Kubernetes Job (`k8s`) and writes its own result folder (`results/runs`).
+4. **Runs** - every run is a Kubernetes Job (`k8s`), and its result folder is in `results/runs`.
 5. **Results** - `tools/build_tables.py` builds the tables of the thesis from the run folders, and `tools/upload_run.py` uploads them to MLflow.
 6. **Web application** - the backend serves the TF-IDF, absolute difference, logistic regression model (F1 90.44 %).
 
