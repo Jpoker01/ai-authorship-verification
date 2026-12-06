@@ -1,0 +1,11 @@
+{
+  "threshold": 0.98018479347229,
+  "validation_f1": 71.64,
+  "n_threshold_candidates": 2496.0,
+  "scoring_seconds_test": 66.6,
+  "final_n_features": 3825386.0,
+  "test_accuracy": 62.21,
+  "test_precision": 58.41,
+  "test_recall": 84.84,
+  "test_f1": 69.18
+}

@@ -1,0 +1,17 @@
+{
+  "threshold": 0.23910997479692342,
+  "best_trial_validation_f1": 74.47,
+  "n_threshold_candidates": 2500.0,
+  "n_trials_complete": 30.0,
+  "n_trials_pruned": 0.0,
+  "n_trials_failed": 0.0,
+  "n_trials_crashed": 0.0,
+  "training_seconds_tuning": 2395.7066853278666,
+  "training_seconds_final": 34.37423937697895,
+  "scoring_seconds_test": 6.2,
+  "final_n_features": 10582.0,
+  "test_accuracy": 69.8,
+  "test_precision": 65.52,
+  "test_recall": 83.57,
+  "test_f1": 73.46
+}

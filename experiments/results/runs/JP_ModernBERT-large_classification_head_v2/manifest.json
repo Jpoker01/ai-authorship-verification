@@ -1,0 +1,15 @@
+{
+  "written_at": "2026-12-04T08:07:02+00:00",
+  "files": {
+    "confusion_matrix-test.png": "9ae1c26bd560d83bdcb87135947c4e4e835b565bfc0d49b904440fba07821637",
+    "context.json": "48b2a7b08e58dab62ea65e23c16671a9149a7b15ea579212ebad0aeee27f4aaf",
+    "metrics.json": "82c7c3f6c322b28a1622f5ed013af3dc1012a7b46a7ea57a42fc5793ca1007b3",
+    "packages.json": "da2fb644ebcff039e66ad05fd06808f4f506d1c4b6911fd2dbba4169c608177a",
+    "params.json": "3ad02bb5edc525abb1d8baaa328474c40bf8997e7a455f99af8758dc5e3034ce",
+    "predictions-test.csv": "74b28766f525a76e79ed01eee41c5428666aa9d8dcef33ea14a1aad249a7292b",
+    "predictions-validation.csv": "e4543fc1024acb26d1d2b81c0bffbaf72b9960ca531088381b8be5f1258b0ad1",
+    "thresholds-validation.csv": "daff72fc4f9ec42e227156f8b5c27919b1452a0e6015b1020ea3aac7cccfe182",
+    "trial-epoch-reports.csv": "1afd7a32a115f7b1c9a130219acd2871e0d327d276c6dcd6e53bdd54258bb288",
+    "trials.csv": "6c4d9477bef6737b09380ae08e780cde34526c67683709052f942d35ee27d17a"
+  }
+}

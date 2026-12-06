@@ -1,0 +1,14 @@
+{
+  "written_at": "2026-11-24T16:42:55+00:00",
+  "files": {
+    "confusion_matrix-test.png": "9314d1009d712105d0372fe5d960116278d9ea26aac0b1dc1ba93d2f7cc576db",
+    "context.json": "4239b6c1829f0ff7f198e9b6485729b3b8d033eb63c05781be24453fba7e8934",
+    "f1_vs_threshold-validation.png": "c6d034893d5caacfeedbb6ebd2d9dfb6cf0529c406517c55bfdf068145654751",
+    "metrics.json": "d2267eaf179429316101623836e073943cf3b16e89c498c4a1f153120f341ad8",
+    "packages.json": "5dd5b1a32f25d41287090f4153cff0d38079e1cf46d1601a9ffc71c5704b51a0",
+    "params.json": "fe75fda85a8dffe3bb37482c980c3142d7ada13e180f3bd6383ee942ef3585a4",
+    "predictions-test.csv": "7fb6fd0e967e171bda0aaf8ad50478dbf58d016f4a5ddfbf348cfde6e9d70388",
+    "predictions-validation.csv": "b0c16e9d13d0d41b23c4cbdd76b534ae1eda51136b3e655b6d1b9ac361994624",
+    "thresholds-validation.csv": "706c38ba20c8f9d398ef1b4003e3affa31a193038dc7db2c661f9907c5dba96a"
+  }
+}

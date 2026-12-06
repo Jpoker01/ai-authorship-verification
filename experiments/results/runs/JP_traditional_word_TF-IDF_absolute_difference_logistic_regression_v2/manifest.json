@@ -1,0 +1,12 @@
+{
+  "written_at": "2026-11-24T06:53:08+00:00",
+  "files": {
+    "confusion_matrix-test.png": "92d6ff51ad274f5da7ea59880d0aa136feb31e36b4980f1ecb72a24eb66fa1ae",
+    "context.json": "5b1373dae1b91c135a3e2bae22622d5caefc094ef3703ea761023861eecc9f57",
+    "metrics.json": "296f1f42e8e41c8d8dbdb9f08df632b3ae0757b9bcd254f3d680b1df38d02513",
+    "packages.json": "5dd5b1a32f25d41287090f4153cff0d38079e1cf46d1601a9ffc71c5704b51a0",
+    "params.json": "86af0633c665e1291af08eb05a7a8a7568b7d10df580b6c069f6ddff5f920567",
+    "predictions-test.csv": "1b9794c9d28a2a3164ce5c3814b3efd9f02e4803e6c9efbbfee8923a6df082bf",
+    "trials.csv": "dc78baa7fb8a8d110afe1376b7153e9ddec208ea56bb891199ec72b217bb762b"
+  }
+}

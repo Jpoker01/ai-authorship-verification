@@ -1,0 +1,14 @@
+{
+  "written_at": "2026-11-24T12:28:17+00:00",
+  "files": {
+    "answer_files-test.csv": "31c9cf2c161ea1d8097162f73d1d42296b182b7efdad4cefcee46ccccf4b5bb3",
+    "confusion_matrix-test.png": "11b602286659aa6ba984c77e9ca9f6f244d24eb15c4ca725aecef15fa8010928",
+    "context.json": "7e7db9db03a34587fb94aa4eae0073b9c45d23e93f6a31f13e557a6a42111624",
+    "generation-test.csv": "a1e028e9f0c17fa5faa76ceeaf3d6fc818d5a60f4d2ba0ca652e2472075d2ae7",
+    "metrics.json": "998e41b925a94ea55f93970302a4fb0e2e7d3c65835ffd4cbbd0006dd3d3afc9",
+    "packages.json": "e1001794db3f89a1590a92985a967c449a8b58ce99ff3726930e521ddb6d8915",
+    "params.json": "708958260d9afd789eba5af9cf84c5ebade7a50cec3af1665319361000442fb9",
+    "predictions-test.csv": "219284b82271472facda4d354955853f5fda9c18cbd5a32956749956c97b122d",
+    "unanswered-test.csv": "f08c2afaa310c45e9b67128e7e0bcf41041efd63da918a8cc980e012f7f78c77"
+  }
+}

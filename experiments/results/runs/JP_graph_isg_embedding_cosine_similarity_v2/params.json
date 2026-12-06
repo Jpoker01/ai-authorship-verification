@@ -1,0 +1,15 @@
+{
+  "family": "graph",
+  "model": "none",
+  "representation": "isg",
+  "combination": "none",
+  "classifier": "cosine_similarity",
+  "smoke": "False",
+  "mlflow_experiment": "/Shared/JP_authorship_verification_dt_v2",
+  "decision_rule": "cosine similarity >= threshold",
+  "threshold_candidates": "every validation similarity",
+  "isg_manifest_sha256": "ce864792eaf8017b21aa03913b9c17f09a71ba8b17b7a80a20622c3a944b5dc4",
+  "train_pairs": "273065",
+  "validation_pairs": "2500",
+  "test_pairs": "19999"
+}
