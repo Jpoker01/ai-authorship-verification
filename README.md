@@ -4,6 +4,11 @@ Experiments and web application of the diploma thesis 'Authorship verification u
 Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
+
+<p align="center">
+<img src="docs/assets/webapp_showcase.gif" alt="Comparing two texts on verifyauthor.dev" width="100%">
+</p>
+
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
 The shared experiment code was later generalised into the Python package: [avcore](https://pypi.org/project/avcore/)  
 GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/avcore)
@@ -12,7 +17,7 @@ GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/
 
 The five best runs across all families on the PAN 2021 test set:
 
-| Model | Accuracy | Precision | Recall | F1 |
+| Model | Accuracy | Precision | Recall | **F1** |
 |---|---|---|---|---|
 | **ModernBERT-large, classification head** | **95.99%** | **97.76%** | **94.14%** | **95.91%** |
 | Longformer, classification head | 92.71% | 92.83% | 92.58% | **92.71%** |
@@ -76,6 +81,9 @@ uv sync --frozen --group llm
 
 ### Running tests
 
+### Running backend application
+
+Run from the backend folder:  
 ```bash
 uv run --frozen ruff check
 uv run --frozen pytest -m "not cerit"
