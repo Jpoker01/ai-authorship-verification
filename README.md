@@ -40,18 +40,12 @@ The tables of each family are in `experiments/results/tables` and all 52 runs ar
 
 ## How it works
 
-Every experiment is one Jupyter notebook that imports the shared code from `experiments/src/avcore`:
-
-1. **Data (`notebooks/dataset`)** - `dataset_preprocessing.ipynb` cleans the raw PAN pairs and splits a validation set off the training pairs (273 065 training, 2 500 validation and 19 999 test pairs). `dataset_analysis.ipynb` computes the dataset facts quoted in the thesis.
-2. **Experiments (`notebooks/traditional`, `/graph`, `/transformer`, `/llm`)** - one notebook per method, selected by its parameters (representation, combination, classifier or model):
-    * **Cosine similarity** - the two texts of a pair are compared by the cosine similarity of their vectors (BoW, TF-IDF, ISG or transformer embeddings), with the threshold selected on the validation pairs.
-    * **Pairwise classification** - the two vectors are combined by their absolute difference or element-wise product, and one of the six classifiers decides.
-    * **Classification head** - a transformer is fine-tuned on the training pairs.
-    * **Prompt** - an LLM is asked whether the two texts have the same author (`prompts/prompt_llama2_v1.json`) and ONLY the "answer" value of its reply counts.
-3. **Tuning** - the hyperparameters are tuned with Optuna on the validation pairs, and the test pairs are scored once by the final model. A killed run continues from its study and its checkpoint.
+1. **Data** - the raw PAN pairs are cleaned and a validation set is split off the training pairs (`notebooks/dataset`).
+2. **Experiments** - one notebook per method, which imports the shared code from `src/avcore`.
+3. **Tuning** - Optuna tunes the hyperparameters on the validation pairs, and the final model scores the test pairs once.
 4. **Runs** - every run is a Kubernetes Job (`k8s`), and its result folder is in `results/runs`.
-5. **Results (`results`)** - every run writes a folder with its params, metrics, test predictions and the context of the run (commit and package versions). `tools/upload_run.py` uploads the folders to MLflow and `tools/build_tables.py` builds the tables of the thesis from them.
-6. **Web application (`webapp`)** - the backend serves the TF-IDF, absolute difference, logistic regression model (test F1 90.44%) and the frontend sends it two texts of 20 000 to 100 000 characters, typed in or read from a .txt, .docx or .pdf file.
+5. **Results** - `tools/build_tables.py` builds the tables of the thesis from the run folders, and `tools/upload_run.py` uploads them to MLflow.
+6. **Web application** - the backend serves the TF-IDF, absolute difference, logistic regression model (F1 90.44 %).
 
 ## Quickstart guide
 
