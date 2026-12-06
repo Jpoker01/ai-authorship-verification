@@ -2,7 +2,7 @@
 
 On dt, from ~/diploma_thesis, once the runs are finished:
     PYTHONDONTWRITEBYTECODE=1 experiments/.venv/bin/python tools/build_tables.py \\
-        --results-dir ~/results_v2 --output-dir experiments/results/v2/tables
+        --results-dir ~/results_v2 --output-dir experiments/results/tables
 """
 
 import argparse
