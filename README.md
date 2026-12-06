@@ -5,7 +5,8 @@ Four families of methods decide whether two English texts were written by the sa
 
 The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) (GitHub repository is available at: https://github.com/Jpoker01/avcore).
+The shared experiment code was later generalised into the Python package: [avcore](https://pypi.org/project/avcore/)  
+GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/avcore)
 
 ## Results
 
@@ -48,7 +49,7 @@ Every experiment is one Jupyter notebook that imports the shared code from `expe
     * **Classification head** - a transformer is fine-tuned on the training pairs.
     * **Prompt** - an LLM is asked whether the two texts have the same author (`prompts/prompt_llama2_v1.json`) and ONLY the "answer" value of its reply counts.
 3. **Tuning** - the hyperparameters are tuned with Optuna on the validation pairs, and the test pairs are scored once by the final model. A killed run continues from its study and its checkpoint.
-4. **Runs (`k8s`)** - each run is a Kubernetes Job that executes its notebook and refuses to start when the cleaned data differs from `dataset_preprocessing_facts.json`. Each family was launched from its own tag.
+4. **Runs** - every run is a Kubernetes Job (`k8s`), and its result folder is in `results/runs`.
 5. **Results (`results`)** - every run writes a folder with its params, metrics, test predictions and the context of the run (commit and package versions). `tools/upload_run.py` uploads the folders to MLflow and `tools/build_tables.py` builds the tables of the thesis from them.
 6. **Web application (`webapp`)** - the backend serves the TF-IDF, absolute difference, logistic regression model (test F1 90.44%) and the frontend sends it two texts of 20 000 to 100 000 characters, typed in or read from a .txt, .docx or .pdf file.
 
