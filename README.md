@@ -1,9 +1,12 @@
 # Authorship verification using selected artificial intelligence methods
 
-This project folder contains all work performed within the scope of the diploma thesis 'Authorship verification using selected artificial intelligence methods'.  This application allows users to verify whether a given text was written by a specific author using a machine learning classifier.
+Experiments and web application of the diploma thesis 'Authorship verification using selected artificial intelligence methods'.
+Four families of methods decide whether two English texts were written by the same author - traditional BoW/TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs.
+The best traditional model is deployed as a web application.
 
-The final deployed website can be accessed through: www.verifyauthor.dev  
-The diploma thesis (in Czech) is available at: https://theses.cz/id/e4dx2c/
+The deployed website can be accessed through: [verifyauthor.dev](https://www.verifyauthor.dev)  
+The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
+The shared experiment code was later generalised into the Python package [avcore](https://pypi.org/project/avcore/) ([repository](https://github.com/Jpoker01/avcore)).
 
 ## Quickstart guide
 
