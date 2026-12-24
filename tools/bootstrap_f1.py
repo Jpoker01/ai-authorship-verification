@@ -22,14 +22,13 @@ RESAMPLES = 10_000
 SEED = 42
 CONFIDENCE_LEVEL = 95  # percent
 
-# The best run of every text representation and fine-tuned transformer, sorted by F1
+# The five runs with the highest test F1 (the rows of table4_overall.csv), sorted by F1
 COMPARED_RUNS = [
     "JP_ModernBERT-large_classification_head_v2",
     "JP_longformer-base-4096_classification_head_v2",
     "JP_bigbird-roberta-base_classification_head_v2",
     "JP_traditional_word_TF-IDF_absolute_difference_logistic_regression_v2",
-    "JP_traditional_word_BOW_absolute_difference_linear_svc_v2",
-    "JP_graph_isg_element-wise_logistic_regression_v2",
+    "JP_traditional_word_TF-IDF_absolute_difference_linear_svc_v2",
 ]
 
 logger = logging.getLogger(__name__)
