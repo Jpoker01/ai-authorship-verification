@@ -6,7 +6,7 @@ Four families of methods are compared on the PAN 2020 and PAN 2021 datasets - tr
 **Built as part of the diploma thesis "Authorship verification of text using selected artificial intelligence methods" at Mendel University in Brno**
 
 The best traditional model is deployed as a web application at: [verifyauthor.dev](https://www.verifyauthor.dev)  
-The shared experiment code is available as a PyPI package: [avcore](https://pypi.org/project/avcore/)
+A standalone version of the shared experiment code is available as a PyPI package: [avcore](https://pypi.org/project/avcore/)
 
 <p align="center">
 <img src="docs/assets/webapp_showcase.gif" alt="Comparing two texts on verifyauthor.dev" width="100%">
@@ -30,7 +30,7 @@ The 95 % confidence intervals of the F1 scores, computed on 10,000 bootstrap res
 <img src="docs/assets/f1_confidence_intervals.png" alt="95 % confidence intervals of the F1 scores of the five best runs" width="100%">
 </p>
 
-The fourth model (orange in the picture) is the one deployed in the web application.
+The TF-IDF model with logistic regression (orange in the picture) is the one deployed in the web application.
 
 All result tables are in the folder [`experiments/results/tables`](experiments/results/tables) - one for each family and `runs.csv` with all 52 runs.
 
@@ -48,12 +48,12 @@ All result tables are in the folder [`experiments/results/tables`](experiments/r
 - **Orchestration:** Kubernetes Jobs
 - **Web application:** FastAPI, React, Vite, Tailwind CSS
 
-The transformer models were trained on an NVIDIA RTX PRO 6000, the LLMs ran on an NVIDIA A40 and all other experiments ran on a CPU.
+The transformer models ran on an NVIDIA RTX PRO 6000, the LLMs on an NVIDIA A40 and all other experiments on a CPU.
 
 ## How it works
 
 1. **Data** - the pairs are cleaned and a validation set is split off the PAN 2020 pairs (`experiments/notebooks/dataset`).
-2. **Experiments** - every method has its own notebook (`experiments/notebooks`) and they all share the code in `experiments/src/avcore`.
+2. **Experiments** - every family has its own notebooks (`experiments/notebooks`) and they all share the code in `experiments/src/avcore`.
 3. **Tuning** - the hyperparameters are tuned on the validation pairs and the final model is evaluated on the test pairs only once.
 4. **Runs** - every run is a Kubernetes Job (`experiments/k8s`) and has its own folder in `experiments/results/runs`.
 5. **Results** - the scripts in `tools` build the result tables from the run folders and upload the runs to MLflow.
@@ -79,12 +79,12 @@ Each part of the project has its own tests, which are run from its folder:
 - `webapp/backend` - `uv run --frozen pytest`
 - `webapp/frontend` - `npm ci` and then `npm test`
 
-The option `-m "not cerit"` leaves out the tests that need the PAN data, a GPU or downloaded resources.
+The option `-m "not cerit"` leaves out the tests that need the transformer packages or downloaded resources.
 
 ### Data preparation
 
-**The PAN data is not included in this repository, as its access is restricted.**
-Place the four raw files into `experiments/data/raw/`:
+**The PAN data is not included in this repository.**
+Download the PAN 2020 large training set and the PAN 2021 test set from [Zenodo](https://zenodo.org/records/5106099) and place the four raw files into `experiments/data/raw/`:
 
 ```txt
 pan20-authorship-verification-training-large.jsonl
@@ -141,7 +141,7 @@ uv run --frozen papermill notebooks/llm/llm_classification.ipynb outputs/llm.ipy
 
 ### Results of the runs
 
-Each run saves its results into `~/results_v2`. To upload them to MLflow, copy `experiments/.env.example` to `experiments/.env`, fill in the Databricks credentials and run from the `experiments` folder:
+Each run saves its results into `~/results_v2` (a trial into `~/results_v2_smoke`). To upload the runs from `~/results_v2` to MLflow, create the experiment `/Shared/JP_authorship_verification_dt_v2` in Databricks, copy `experiments/.env.example` to `experiments/.env`, fill in the Databricks credentials and run from the `experiments` folder:
 
 ```bash
 uv run --frozen python ../tools/upload_run.py
