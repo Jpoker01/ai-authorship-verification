@@ -1,46 +1,54 @@
 # Authorship verification of text using selected artificial intelligence methods
 
-Experiments and web application of the diploma thesis 'Authorship verification of text using selected artificial intelligence methods'.
-Four families of methods decide whether two English texts were written by the same author - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs. The best traditional model is deployed as a web application.
+Experiments and a web application that decide whether two English texts were written by the same author.
+Four families of methods are compared on the PAN 2020 and PAN 2021 datasets - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs.
 
-The deployed website can be accessed at: [verifyauthor.dev](https://www.verifyauthor.dev)  
+**Built as part of a diploma thesis Authorship verification of text using selected artificial intelligence methods at Mendel University in Brno**
+
+The best traditional model is deployed as a web application at: [verifyauthor.dev](https://www.verifyauthor.dev)  
+The shared experiment code is available as a PyPI package: [avcore](https://pypi.org/project/avcore/)
 
 <p align="center">
 <img src="docs/assets/webapp_showcase.gif" alt="Comparing two texts on verifyauthor.dev" width="100%">
 </p>
 
-The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code is now available as PyPI package: [avcore](https://pypi.org/project/avcore/)  
-
 ## Results
 
-The five best runs across all families on the PAN 2021 test set:
+The five best runs across all four families on the 19,999 pairs of the PAN 2021 test set:
 
-| Model | Accuracy | Precision | Recall | **F1** |
+| Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
 | **ModernBERT-large, classification head** | **95.99 %** | **97.76 %** | **94.14 %** | **95.91 %** |
-| Longformer-base-4096, classification head | 92.71 % | 92.83 % | 92.58 % | **92.71 %** |
-| BigBird-RoBERTa-base, classification head | 91.96 % | 95.06 % | 88.53 % | **91.68 %** |
-| TF-IDF, absolute difference, logistic regression | 90.68 % | 92.89 % | 88.12 % | **90.44 %** |
-| TF-IDF, absolute difference, LinearSVC | 90.08 % | 93.69 % | 85.96 % | **89.66 %** |
+| Longformer-base-4096, classification head | 92.71 % | 92.83 % | 92.58 % | 92.71 % |
+| BigBird-RoBERTa-base, classification head | 91.96 % | 95.06 % | 88.53 % | 91.68 % |
+| TF-IDF, absolute difference, logistic regression | 90.68 % | 92.89 % | 88.12 % | 90.44 % |
+| TF-IDF, absolute difference, LinearSVC | 90.08 % | 93.69 % | 85.96 % | 89.66 % |
 
-The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv`.
+The 95 % confidence intervals of the F1 scores, computed on 10,000 bootstrap resamples of the test set:
+
+<p align="center">
+<img src="docs/assets/f1_confidence_intervals.png" alt="95 % confidence intervals of the F1 scores of the five best runs" width="100%">
+</p>
+
+The fourth model (orange in the picture) is the one deployed in the web application.
+
+All result tables are in the folder [`experiments/results/tables`](experiments/results/tables) - one for each family and `runs.csv` with all 52 runs.
 
 ## Tech Stack
 
-- **Language:** Python 3.11 (experiments on 3.11.6, backend on 3.11.13), TypeScript
+- **Languages:** Python 3.11, TypeScript
 - **Data:** PAN 2020 large training set and PAN 2021 test set
 - **Methods:**
   - **Traditional:** word BoW and TF-IDF
-  - **Graph:** ISG vectors built with text2graphapi, spaCy (`en_core_web_sm`) and NLTK
-  - **Transformers:** `answerdotai/ModernBERT-large`, `allenai/longformer-base-4096` and `google/bigbird-roberta-base`
-  - **LLMs:** `google/gemma-3-4b-it`, `Qwen/Qwen3-4B-Instruct-2507` and `ibm-granite/granite-4.0-h-small-FP8`
-- **Classifiers:** multinomial naive Bayes, logistic regression, LinearSVC, k-nearest neighbors, random forest and XGBoost
-- **Hyperparameter tuning:** Optuna, 30 trials per study
-- **Tracking:** MLflow hosted on Databricks
-- **Infrastructure:** Kubernetes Jobs, NVIDIA RTX PRO 6000 for the transformers and NVIDIA A40 for the LLMs
-- **Web application:** FastAPI backend, React with Vite and Tailwind CSS frontend
-- **Tooling:** uv, ruff, pytest, Vitest, ESLint, GitHub Actions
+  - **Graph:** ISG vectors built with text2graphapi, spaCy and NLTK  
+  - **Transformers:** [ModernBERT-large](https://huggingface.co/answerdotai/ModernBERT-large), [Longformer-base-4096](https://huggingface.co/allenai/longformer-base-4096) and [BigBird-RoBERTa-base](https://huggingface.co/google/bigbird-roberta-base)
+  - **LLMs:** [gemma-3-4b-it](https://huggingface.co/google/gemma-3-4b-it), [Qwen3-4B-Instruct-2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) and [granite-4.0-h-small-FP8](https://huggingface.co/ibm-granite/granite-4.0-h-small-FP8)
+- **Classifiers:** naive Bayes, logistic regression, LinearSVC, k-nearest neighbors, random forest, XGBoost
+- **Tuning and tracking:** Optuna, MLflow on Databricks
+- **Orchestration:** Kubernetes Jobs
+- **Web application:** FastAPI, React, Vite, Tailwind CSS
+
+The transformer models were trained on an NVIDIA RTX PRO 6000, the LLMs ran on an NVIDIA A40 and all other experiments ran on a CPU.
 
 ## How it works
 
@@ -49,12 +57,12 @@ The tables of each family are in `experiments/results/tables` and all 52 runs ar
 <img src="docs/assets/experiment_pipeline.png" alt="Pipeline from the PAN data to the web app" width="100%">
 </p>
 
-1. **Data** - the raw PAN pairs are cleaned and a validation set is split off the training pairs (`notebooks/dataset`).
-2. **Experiments** - one notebook per method, which imports the shared code from `src/avcore`.
-3. **Tuning** - Optuna tunes the hyperparameters on the validation pairs, and the final model scores the test pairs once.
-4. **Runs** - every run is a Kubernetes Job (`k8s`), and its result folder is in `results/runs`.
-5. **Results** - `tools/build_tables.py` builds the tables of the thesis from the run folders, and `tools/upload_run.py` uploads the run folders to MLflow.
-6. **Web application** - the backend serves the TF-IDF, absolute difference, logistic regression model (F1 90.44 %).
+1. **Data** - the pairs are cleaned and a validation set is split off the PAN 2020 pairs (`experiments/notebooks/dataset`).
+2. **Experiments** - every method has its own notebook (`experiments/notebooks`) and they all share the code in `experiments/src/avcore`.
+3. **Tuning** - the hyperparameters are tuned on the validation pairs and the final model is evaluated on the test pairs only once.
+4. **Runs** - every run is a Kubernetes Job (`experiments/k8s`) and has its own folder in `experiments/results/runs`.
+5. **Results** - the scripts in `tools` build the result tables from the run folders and upload the runs to MLflow.
+6. **Web application** - the best traditional model is served by the backend (`webapp/backend`) and used from the frontend (`webapp/frontend`).
 
 ## Quickstart guide
 
