@@ -71,12 +71,6 @@ cd ai-authorship-verification/experiments
 uv sync --frozen
 ```
 
-Then install the packages with **one** of these commands, depending on what you want to run:
-
-- `uv sync --frozen` - for the tests and the traditional and graph notebooks
-- `uv sync --frozen --group transformer` - for the transformer notebooks (needs an NVIDIA GPU)
-- `uv sync --frozen --group llm` - for the LLM notebook (needs an NVIDIA GPU and Linux)
-
 ### Running tests
 
 Each part of the project has its own tests, which are run from its folder:
@@ -107,15 +101,51 @@ uv run --frozen papermill notebooks/dataset/dataset_preprocessing.ipynb outputs/
 
 ### Running the experiments
 
-The runs of the thesis were started as Kubernetes Jobs from the manifests in `experiments/k8s`. One run can also be started from the `experiments` folder, for example the model of the web application:
+The runs of the thesis were started as Kubernetes Jobs from the manifests in `experiments/k8s`. Each group can also be run from the `experiments` folder. The commands below run one notebook of each group, the others are run in the same way.
+
+- `-p` sets a parameter of the notebook. Do not edit the notebook itself, because it runs only when all changes are committed and pushed.
+- `-p SMOKE True -p RUN_TAG trial` runs a short trial on a few pairs (not available for the LLM notebook).
+
+#### Traditional (BoW and TF-IDF)
 
 ```bash
-uv run --frozen papermill notebooks/traditional/bow_tfidf_pairwise_classification.ipynb outputs/run.ipynb --cwd notebooks/traditional -k python3 -p REPRESENTATION tfidf -p COMBINATION absolute_difference -p CLASSIFIER logistic_regression
+uv sync --frozen
+uv run --frozen papermill notebooks/traditional/bow_tfidf_pairwise_classification.ipynb outputs/traditional.ipynb --cwd notebooks/traditional -k python3 -p REPRESENTATION tfidf -p COMBINATION absolute_difference -p CLASSIFIER logistic_regression
 ```
 
-- Use `-p` to change the parameters. Do not edit the notebook, because it runs only when all changes are committed and pushed.
-- The graph vectors (`isg_vector_extraction.ipynb`) also need `PYTHONHASHSEED=0` and the NLTK data `punkt_tab` and `wordnet`.
-- The results are saved into `~/results_v2`. To upload them to MLflow, copy `experiments/.env.example` to `experiments/.env`, fill in the Databricks credentials and run `tools/upload_run.py`.
+#### Graph (ISG)
+
+The vectors have to be extracted first. In PowerShell, use `$env:PYTHONHASHSEED = "0"` instead of the `export` line.
+
+```bash
+uv sync --frozen
+uv run --frozen python -m nltk.downloader punkt_tab wordnet
+export PYTHONHASHSEED=0
+uv run --frozen papermill notebooks/graph/isg_vector_extraction.ipynb outputs/isg_vectors.ipynb --cwd notebooks/graph -k python3
+uv run --frozen papermill notebooks/graph/isg_pairwise_classification.ipynb outputs/isg.ipynb --cwd notebooks/graph -k python3 -p COMBINATION element-wise -p CLASSIFIER logistic_regression
+```
+
+#### Transformer (needs an NVIDIA GPU)
+
+```bash
+uv sync --frozen --group transformer
+uv run --frozen papermill notebooks/transformer/ModernBERT-large_classification_head.ipynb outputs/transformer.ipynb --cwd notebooks/transformer -k python3
+```
+
+#### LLM (needs an NVIDIA GPU and Linux)
+
+```bash
+uv sync --frozen --group llm
+uv run --frozen papermill notebooks/llm/llm_classification.ipynb outputs/llm.ipynb --cwd notebooks/llm -k python3 -p MODEL_ID Qwen/Qwen3-4B-Instruct-2507
+```
+
+### Results of the runs
+
+Each run saves its results into `~/results_v2`. To upload them to MLflow, copy `experiments/.env.example` to `experiments/.env`, fill in the Databricks credentials and run from the `experiments` folder:
+
+```bash
+uv run --frozen python ../tools/upload_run.py
+```
 
 ### Running the backend application
 
