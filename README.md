@@ -3,7 +3,7 @@
 Experiments and a web application that decide whether two English texts were written by the same author.
 Four families of methods are compared on the PAN 2020 and PAN 2021 datasets - traditional BoW and TF-IDF representations, integrated syntactic graphs (ISG), transformer models and LLMs.
 
-**Built as part of a diploma thesis Authorship verification of text using selected artificial intelligence methods at Mendel University in Brno**
+**Built as part of the diploma thesis "Authorship verification of text using selected artificial intelligence methods" at Mendel University in Brno**
 
 The best traditional model is deployed as a web application at: [verifyauthor.dev](https://www.verifyauthor.dev)  
 The shared experiment code is available as a PyPI package: [avcore](https://pypi.org/project/avcore/)
@@ -52,11 +52,6 @@ The transformer models were trained on an NVIDIA RTX PRO 6000, the LLMs ran on a
 
 ## How it works
 
-<p align="center">
-
-<img src="docs/assets/experiment_pipeline.png" alt="Pipeline from the PAN data to the web app" width="100%">
-</p>
-
 1. **Data** - the pairs are cleaned and a validation set is split off the PAN 2020 pairs (`experiments/notebooks/dataset`).
 2. **Experiments** - every method has its own notebook (`experiments/notebooks`) and they all share the code in `experiments/src/avcore`.
 3. **Tuning** - the hyperparameters are tuned on the validation pairs and the final model is evaluated on the test pairs only once.
@@ -66,12 +61,9 @@ The transformer models were trained on an NVIDIA RTX PRO 6000, the LLMs ran on a
 
 ## Quickstart guide
 
-### Prerequisites
-- [uv](https://docs.astral.sh/uv/) and Git
-- Node.js 22 for the frontend
-- An NVIDIA GPU for the transformer and LLM notebooks
-
 ### Setup
+
+You need [uv](https://docs.astral.sh/uv/) for Python and Node.js 22 for the frontend.
 
 ```bash
 git clone https://github.com/Jpoker01/ai-authorship-verification.git
@@ -79,24 +71,21 @@ cd ai-authorship-verification/experiments
 uv sync --frozen
 ```
 
-The transformer and LLM notebooks need their own dependency group. The two groups need different torch builds, so they can NOT be installed into one environment - run only the command of the group you need:
+Then install the packages with **one** of these commands, depending on what you want to run:
 
-```bash
-uv sync --frozen --group transformer
-uv sync --frozen --group llm
-```
+- `uv sync --frozen` - for the tests and the traditional and graph notebooks
+- `uv sync --frozen --group transformer` - for the transformer notebooks (needs an NVIDIA GPU)
+- `uv sync --frozen --group llm` - for the LLM notebook (needs an NVIDIA GPU and Linux)
 
 ### Running tests
 
-### Running backend application
+Each part of the project has its own tests, which are run from its folder:
 
-Run from the backend folder:  
-```bash
-uv run --frozen ruff check
-uv run --frozen pytest -m "not cerit"
-```
+- `experiments` - `uv run --frozen pytest -m "not cerit"`
+- `webapp/backend` - `uv run --frozen pytest`
+- `webapp/frontend` - `npm ci` and then `npm test`
 
-Tests marked `cerit` need the transformer group, a GPU, the PAN data or downloaded resources and are left out by the command above. The web application has its own tests - `uv run --frozen pytest` in `webapp/backend` and `npm test` in `webapp/frontend`.
+The option `-m "not cerit"` leaves out the tests that need the PAN data, a GPU or downloaded resources.
 
 ### Data preparation
 
@@ -110,13 +99,23 @@ pan21-authorship-verification-test.jsonl
 pan21-authorship-verification-test-truth.jsonl
 ```
 
-Then run `notebooks/dataset/dataset_preprocessing.ipynb`, which writes the cleaned pairs into `experiments/data/processed/`.
+Then run the preprocessing from the `experiments` folder, which writes the cleaned pairs into `experiments/data/processed/`:
+
+```bash
+uv run --frozen papermill notebooks/dataset/dataset_preprocessing.ipynb outputs/dataset_preprocessing.ipynb --cwd notebooks/dataset -k python3
+```
 
 ### Running the experiments
 
-The runs of the thesis were started as Kubernetes Jobs from the manifests in `experiments/k8s`. A notebook can also be run directly - set its parameters (representation, combination, classifier or model) in the first code cell and run all cells.
+The runs of the thesis were started as Kubernetes Jobs from the manifests in `experiments/k8s`. One run can also be started from the `experiments` folder, for example the model of the web application:
 
-Each run saves its results into ~/results_v2. The upload script tools/upload_run.py reads the Databricks credentials from ~/diploma_thesis/experiments/.env, so clone the repository into ~/diploma_thesis (or change the two paths at the top of the script). Then copy experiments/.env.example to experiments/.env and fill in the credentials.
+```bash
+uv run --frozen papermill notebooks/traditional/bow_tfidf_pairwise_classification.ipynb outputs/run.ipynb --cwd notebooks/traditional -k python3 -p REPRESENTATION tfidf -p COMBINATION absolute_difference -p CLASSIFIER logistic_regression
+```
+
+- Use `-p` to change the parameters. Do not edit the notebook, because it runs only when all changes are committed and pushed.
+- The graph vectors (`isg_vector_extraction.ipynb`) also need `PYTHONHASHSEED=0` and the NLTK data `punkt_tab` and `wordnet`.
+- The results are saved into `~/results_v2`. To upload them to MLflow, copy `experiments/.env.example` to `experiments/.env`, fill in the Databricks credentials and run `tools/upload_run.py`.
 
 ### Running the backend application
 
@@ -140,48 +139,34 @@ Navigate to `http://localhost:5173`. The frontend calls the backend on `http://l
 
 ## Project structure
 
-The work can be broken into two main parts:
-* **Experiments** - The notebooks, the shared code and the results of all experiments
-* **Web application** - The web application where the chosen model verifies the authorship of two texts
-
 ### Experiments (`/experiments`)
 
- * **pyproject.toml**, **uv.lock** - Dependencies and their locked versions
- * **.env.example** - Template of the `.env` file with the Databricks credentials
- * **/src/avcore** - Shared code of the notebooks (data, features, graph, classifiers, tuning, evaluation, tracking, LLM prompting, transformer training, result tables)
- * **/tests** - pytest tests of every module
- * **/data** - Raw and cleaned pairs, Optuna studies and saved models - **not included in git**
- * **/notebooks** - Jupyter notebooks
-   * **/dataset** - Preprocessing and analysis of the PAN data
-   * **/traditional** - BoW and TF-IDF with cosine similarity and with the pairwise classifiers
-   * **/graph** - ISG vector extraction, cosine similarity and the pairwise classifiers
-   * **/transformer** - Classification heads of the three models and cosine similarity of their embeddings
-   * **/llm** - Classification by prompting
- * **/prompts** - The prompt of the LLM runs and a chat template used by the tests
- * **/k8s** - Job manifests, their generators, `launch.sh` and the live view `watch_progress.py`
- * **/results** - Results of the experiments
-   * **/runs** - One folder per run (52) with its params, metrics, predictions and run context
-   * **/tables** - Result tables and figure data of the thesis as CSV files
-   * **/dataset_analysis**, **/dataset_preprocessing** - Executed dataset notebooks and their facts files
-   * **mlflow_export.csv** - Export of all 52 MLflow runs
+* **/notebooks** - Jupyter notebooks
+  * **/dataset** - Cleaning and analysis of the PAN data
+  * **/traditional** - BoW and TF-IDF
+  * **/graph** - ISG
+  * **/transformer** - Classification heads and embeddings of the transformers
+  * **/llm** - Prompting of the LLMs
+  * **/analysis** - Influence of single words on the decisions of the deployed model
+* **/src/avcore** - Code shared by the notebooks
+* **/prompts** - The prompt of the LLM runs
+* **/k8s** - Manifests of the Kubernetes Jobs
+* **/data** - Raw and cleaned pairs, Optuna studies and saved models (**not included in git**)
+* **/results** - Results of the experiments
+  * **/runs** - One folder for each of the 52 runs
+  * **/tables** - Result tables as CSV files
+* **/tests** - Tests of the shared code
 
 ### Tools (`/tools`)
 
- * **upload_run.py** - Uploads the finished run folders to MLflow
- * **build_tables.py** - Builds the result tables from the run folders
+* **build_tables.py** - Builds the result tables from the run folders
+* **bootstrap_f1.py** - Computes the confidence intervals of the F1 scores
+* **upload_run.py** - Uploads the run folders to MLflow
 
 ### Web application (`/webapp`)
 
-* **/backend** - FastAPI application
-  * **main.py** - Initialization of the FastAPI application
-  * **/core** - Configuration and the prediction code
-  * **/routers**, **/schemas** - The `/predict` endpoint and its request and response
-  * **/models** - The served vectorizer and classifier with `model_info.json`
-  * **/test** - pytest tests
+* **/backend** - FastAPI application with the deployed model
 * **/frontend** - React application
-  * **/src/components** - Components of the page
-  * **/src/services** - Backend calls and reading of the uploaded files
-  * **/test-files** - Sample files for the upload tests
 
 ## License
 

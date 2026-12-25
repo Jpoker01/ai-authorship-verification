@@ -594,9 +594,9 @@ def test_build_prediction_table_holds_one_row_per_pair() -> None:
     expected_df = pd.DataFrame(
         {
             "id": ["007", "a"],
-            "same": [1, 0],
+            "same": np.array([1, 0]),
             "score": [0.9, -0.2],
-            "pred": [0, 0],
+            "pred": np.array([0, 0]),
         },
     )
 
