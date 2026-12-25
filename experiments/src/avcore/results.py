@@ -117,7 +117,7 @@ def collect_runs(results_dir: Path) -> pd.DataFrame:
         ValueError: If the folder holds no finished run.
     """
     runs = []
-    for run_dir in sorted(results_dir.iterdir()):
+    for run_dir in sorted(results_dir.iterdir(), key=lambda path: path.name):
         # write_run_files writes into <run>.partial and renames it once complete
         if run_dir.name.endswith(".partial"):
             continue
