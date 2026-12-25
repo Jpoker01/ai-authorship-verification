@@ -13,7 +13,7 @@ def test_root_endpoint(client: TestClient):
 
     assert response.status_code == status.HTTP_200_OK
     assert data.get("message") == "Authorship Verification DT - backend"
-    assert data.get("version") == "1.0.0"
+    assert data.get("version") == "2.0.0"
     assert data.get("docs") == "/docs"
 
 
