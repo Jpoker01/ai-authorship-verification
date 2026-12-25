@@ -18,7 +18,7 @@ from avcore import tracking
 from mlflow.exceptions import MlflowException
 
 RESULTS_DIR = Path.home() / "results_v2"
-ENV_FILE = Path.home() / "diploma_thesis" / "experiments" / ".env"
+ENV_FILE = Path(__file__).resolve().parents[1] / "experiments" / ".env"
 
 logger = logging.getLogger(__name__)
 
