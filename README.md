@@ -10,8 +10,7 @@ The deployed website can be accessed at: [verifyauthor.dev](https://www.verifyau
 </p>
 
 The diploma thesis (in Czech) is available at: <LINK_TO_BE_ADDED>  
-The shared experiment code was later generalised into the Python package: [avcore](https://pypi.org/project/avcore/)  
-GitHub repository of the package: [Jpoker01/avcore](https://github.com/Jpoker01/avcore)
+The shared experiment code is now available as PyPI package: [avcore](https://pypi.org/project/avcore/)  
 
 ## Results
 
@@ -25,19 +24,19 @@ The five best runs across all families on the PAN 2021 test set:
 | TF-IDF, absolute difference, logistic regression | 90.68 % | 92.89 % | 88.12 % | **90.44 %** |
 | TF-IDF, absolute difference, LinearSVC | 90.08 % | 93.69 % | 85.96 % | **89.66 %** |
 
-The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv` there (26 traditional, 13 graph, 9 transformer and 4 LLM).
+The tables of each family are in `experiments/results/tables` and all 52 runs are in `runs.csv`.
 
 ## Tech Stack
 
 - **Language:** Python 3.11 (experiments on 3.11.6, backend on 3.11.13), TypeScript
-- **Data:** PAN 2020 large training set and PAN 2021 test set (fanfiction), cleaned with Beautiful Soup
+- **Data:** PAN 2020 large training set and PAN 2021 test set
 - **Methods:**
   - **Traditional:** word BoW and TF-IDF
   - **Graph:** ISG vectors built with text2graphapi, spaCy (`en_core_web_sm`) and NLTK
-  - **Transformers:** `answerdotai/ModernBERT-large`, `allenai/longformer-base-4096` and `google/bigbird-roberta-base` (PyTorch, Hugging Face transformers)
-  - **LLMs:** `google/gemma-3-4b-it`, `Qwen/Qwen3-4B-Instruct-2507` and `ibm-granite/granite-4.0-h-small-FP8`, served by vLLM
-- **Classifiers:** multinomial naive Bayes, logistic regression, LinearSVC, k-nearest neighbors, random forest (scikit-learn 1.3.2) and XGBoost
-- **Hyperparameter tuning:** Optuna, 30 trials per study, one SQLite file per study
+  - **Transformers:** `answerdotai/ModernBERT-large`, `allenai/longformer-base-4096` and `google/bigbird-roberta-base`
+  - **LLMs:** `google/gemma-3-4b-it`, `Qwen/Qwen3-4B-Instruct-2507` and `ibm-granite/granite-4.0-h-small-FP8`
+- **Classifiers:** multinomial naive Bayes, logistic regression, LinearSVC, k-nearest neighbors, random forest and XGBoost
+- **Hyperparameter tuning:** Optuna, 30 trials per study
 - **Tracking:** MLflow hosted on Databricks
 - **Infrastructure:** Kubernetes Jobs, NVIDIA RTX PRO 6000 for the transformers and NVIDIA A40 for the LLMs
 - **Web application:** FastAPI backend, React with Vite and Tailwind CSS frontend
