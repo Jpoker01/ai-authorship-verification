@@ -53,6 +53,10 @@ function App() {
         }
       }
     }, [result]);
+  //a result belongs to the texts it was made from, so an edited text removes it
+  useEffect(() => {
+    setResult(null);
+  }, [text1, text2]);
 
   const handleAnalyze = async () => {
     if (!text1.trim() || !text2.trim()) {

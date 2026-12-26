@@ -130,7 +130,7 @@ spec:
               if [ "$MODE" = "test" ]; then
                   # the PAN 2021 test files against their sha256 in the facts file
                   data_dir=data/raw
-                  data_expected="$("$venv/bin/python" -c "$expected_data" results/v2/dataset_preprocessing/dataset_preprocessing_facts.json pan21-)"
+                  data_expected="$("$venv/bin/python" -c "$expected_data" results/dataset_preprocessing/dataset_preprocessing_facts.json pan21-)"
               else
                   # the pilot files against the sha256 pinned in the Job copy
                   [ -n "$PILOT_PAIRS_SHA256" ] && [ -n "$PILOT_TRUTH_SHA256" ] || refuse "the pilot sha256 values are not set"

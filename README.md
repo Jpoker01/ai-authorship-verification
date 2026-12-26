@@ -54,7 +54,7 @@ The transformer models ran on an NVIDIA RTX PRO 6000, the LLMs on an NVIDIA A40 
 
 1. **Data** - the pairs are cleaned and a validation set is split off the PAN 2020 pairs (`experiments/notebooks/dataset`).
 2. **Experiments** - every family has its own notebooks (`experiments/notebooks`) and they all share the code in `experiments/src/avcore`.
-3. **Tuning** - the hyperparameters are tuned on the validation pairs and the final model is evaluated on the test pairs only once.
+3. **Tuning** - the hyperparameters are tuned on the validation pairs and the test pairs are used only for the final evaluation.
 4. **Runs** - every run is a Kubernetes Job (`experiments/k8s`) and has its own folder in `experiments/results/runs`.
 5. **Results** - the scripts in `tools` build the result tables from the run folders and upload the runs to MLflow.
 6. **Web application** - the best traditional model is served by the backend (`webapp/backend`) and used from the frontend (`webapp/frontend`).
